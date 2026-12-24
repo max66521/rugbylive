@@ -72,7 +72,12 @@ function render(){
  document.getElementById("matches").hidden=view!=="matches";
  document.getElementById("standings").hidden=view!=="standings";
  document.querySelectorAll(".viewtab").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
- const list=data[comp].filter(m=>filter==="all"||m.status===filter);
+const list = data[comp].filter(m => {
+  if (filter === "all") return true;
+  if (filter === "upcoming") return m.dateTri > Date.now();
+  if (filter === "results") return m.status === "results";
+  return true;
+});
  if(view==="matches"){
   document.getElementById("count").textContent=list.length+" rencontre(s) affichée(s)";
   document.getElementById("matches").innerHTML=list.length?list.map(m=>`<article class="match"><div class="match-top"><span>${m.round}</span><span class="${m.status==="upcoming"?"tag":""}">${m.status==="upcoming"?"À VENIR":"TERMINÉ"}</span></div><div class="match-top"><span>${m.date}</span></div><div class="teams"><div class="team"><span class="crest">${initials(m.home)}</span><span>${m.home}</span></div><div class="score ${m.status==="upcoming"?"upcoming":""}">${m.status==="upcoming"?"VS":m.hs+" – "+m.as}</div><div class="team away"><span>${m.away}</span><span class="crest">${initials(m.away)}</span></div></div><div class="venue">📍 ${m.venue}</div></article>`).join(""):'<div class="empty">Aucun match dans cette catégorie pour le moment.</div>';
@@ -114,14 +119,15 @@ render();
       const date = new Date(m.kickoff_utc || m.date);
 
       return {
-        date: date.toLocaleString("fr-FR", {
-          weekday: "short",
-          day: "numeric",
-          month: "long",
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZone: "Europe/Paris"
-        }),
+  dateTri: date.getTime(),
+  date: date.toLocaleString("fr-FR", {
+    weekday: "short",
+    day: "numeric",
+    month: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Paris"
+  }),
         home: m.home.name,
         away: m.away.name,
         hs: m.home.score,
