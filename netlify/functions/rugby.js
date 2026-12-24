@@ -1,4 +1,3 @@
-
 exports.handler = async (event) => {
   const API_KEY = process.env.RUGBYAPI_KEY;
 
@@ -9,7 +8,8 @@ exports.handler = async (event) => {
     };
   }
 
-  const type = event.queryStringParameters?.type || "fixtures";
+  const params = event.queryStringParameters || {};
+  const type = params.type || "fixtures";
 
   const endpoints = {
     fixtures: "fixtures",
@@ -24,16 +24,21 @@ exports.handler = async (event) => {
     };
   }
 
+  const query = new URLSearchParams();
+
+  if (params.competition) query.set("competition", params.competition);
+  if (params.days) query.set("days", params.days);
+  if (params.since) query.set("since", params.since);
+
+  const url = `https://api.rugbyapi.com/v1/${endpoints[type]}${query.toString() ? "?" + query.toString() : ""}`;
+
   try {
-    const response = await fetch(
-      `https://api.rugbyapi.com/v1/${endpoints[type]}`,
-      {
-        headers: {
-          Authorization: `Bearer ${API_KEY}`,
-          Accept: "application/json"
-        }
+    const response = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${API_KEY}`,
+        Accept: "application/json"
       }
-    );
+    });
 
     const data = await response.text();
 
