@@ -87,5 +87,71 @@ document.querySelectorAll(".viewtab").forEach(b=>b.addEventListener("click",()=>
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
 document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 render();
+ async function chargerMatchsAPI() {
+  try {
+    const [f, r] = await Promise.all([
+      fetch("/.netlify/functions/rugby?type=fixtures"),
+      fetch("/.netlify/functions/rugby?type=results")
+    ]);
+
+    if (!f.ok || !r.ok) throw new Error("API indisponible");
+
+    const fixtures = await f.json();
+    const results = await r.json();
+
+    const matchs = [
+      ...(fixtures.data || []),
+      ...(results.data || [])
+    ];
+
+    const convertir = (m) => {
+      const terminee = m.home.score !== null && m.away.score !== null;
+      const date = new Date(m.kickoff_utc || m.date);
+
+      return {
+        date: date.toLocaleString("fr-FR", {
+          weekday: "short",
+          day: "numeric",
+          month: "long",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
+        home: m.home.name,
+        away: m.away.name,
+        hs: m.home.score,
+        as: m.away.score,
+        venue: "Lieu non communiqué",
+        status: terminee ? "results" : "upcoming",
+        round: m.round || m.competition.name
+      };
+    };
+
+    const uniques = [...new Map(
+      matchs.map(m => [m.id, m])
+    ).values()];
+
+    data.top14 = uniques
+      .filter(m => m.competition.id === "cp_1ACRS3C")
+      .map(convertir);
+
+    data.prod2 = uniques
+      .filter(m => m.competition.id === "cp_1KQ4HZ9")
+      .map(convertir);
+
+    data.france = uniques
+      .filter(m =>
+        /france/i.test(m.home.name) ||
+        /france/i.test(m.away.name)
+      )
+      .map(convertir);
+
+    render();
+  } catch (e) {
+    document.getElementById("count").textContent =
+      "Impossible de charger les données API.";
+  }
+}
+
+chargerMatchsAPI();
 </script>
 </body></html>
