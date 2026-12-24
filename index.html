@@ -89,23 +89,28 @@ document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{we
 render();
  async function chargerMatchsAPI() {
   try {
-    const [f, r] = await Promise.all([
-      fetch("/.netlify/functions/rugby?type=fixtures"),
-      fetch("/.netlify/functions/rugby?type=results")
-    ]);
-
-    if (!f.ok || !r.ok) throw new Error("API indisponible");
-
-    const fixtures = await f.json();
-    const results = await r.json();
-
-    const matchs = [
-      ...(fixtures.data || []),
-      ...(results.data || [])
+    const urlsAPI = [
+      "/.netlify/functions/rugby?type=fixtures&competition=cp_1ACRS3C&days=7",
+      "/.netlify/functions/rugby?type=fixtures&competition=cp_1KQ4HZ9&days=7",
+      "/.netlify/functions/rugby?type=fixtures&days=7"
     ];
 
-    const convertir = (m) => {
-      const terminee = m.home.score !== null && m.away.score !== null;
+    const reponses = await Promise.all(
+      urlsAPI.map(url => fetch(url))
+    );
+
+    if (reponses.some(r => !r.ok)) {
+      throw new Error("API indisponible");
+    }
+
+    const [top, pro, france] = await Promise.all(
+      reponses.map(r => r.json())
+    );
+
+    const convertir = m => {
+      const terminee =
+        m.home.score !== null && m.away.score !== null;
+
       const date = new Date(m.kickoff_utc || m.date);
 
       return {
@@ -114,7 +119,8 @@ render();
           day: "numeric",
           month: "long",
           hour: "2-digit",
-          minute: "2-digit"
+          minute: "2-digit",
+          timeZone: "Europe/Paris"
         }),
         home: m.home.name,
         away: m.away.name,
@@ -126,19 +132,13 @@ render();
       };
     };
 
-    const uniques = [...new Map(
-      matchs.map(m => [m.id, m])
-    ).values()];
+    const uniques = matchs =>
+      [...new Map(matchs.map(m => [m.id, m])).values()];
 
-    data.top14 = uniques
-      .filter(m => m.competition.id === "cp_1ACRS3C")
-      .map(convertir);
+    data.top14 = uniques(top.data || []).map(convertir);
+    data.prod2 = uniques(pro.data || []).map(convertir);
 
-    data.prod2 = uniques
-      .filter(m => m.competition.id === "cp_1KQ4HZ9")
-      .map(convertir);
-
-    data.france = uniques
+    data.france = uniques(france.data || [])
       .filter(m =>
         /france/i.test(m.home.name) ||
         /france/i.test(m.away.name)
@@ -146,6 +146,7 @@ render();
       .map(convertir);
 
     render();
+
   } catch (e) {
     document.getElementById("count").textContent =
       "Impossible de charger les données API.";
