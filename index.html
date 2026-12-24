@@ -116,7 +116,7 @@ render();
       const terminee =
         m.home.score !== null && m.away.score !== null;
 
-      const date = new Date(m.kickoff_utc || m.date);
+      const date = new Date(m.kickoff_utc);
 
       return {
   dateTri: date.getTime(),
