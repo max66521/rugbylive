@@ -129,10 +129,11 @@ document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{we
 render();
  async function chargerMatchsAPI() {
   try {
-    const urlsAPI = [
-      "/.netlify/functions/rugby?type=fixtures&competition=cp_1ACRS3C&days=7",
-      "/.netlify/functions/rugby?type=fixtures&competition=cp_1KQ4HZ9&days=7",
-      "/.netlify/functions/rugby?type=fixtures&days=7"
+   const urlsAPI = [
+  "/.netlify/functions/rugby?type=fixtures&competition=cp_1ACRS3C&days=14",
+  "/.netlify/functions/rugby?type=fixtures&competition=cp_1KQ4HZ9&days=14",
+  "/.netlify/functions/rugby?type=fixtures&days=14"
+];
     ];
 
     const reponses = await Promise.all(
