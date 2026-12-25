@@ -163,7 +163,7 @@ render();
 
     const convertir = m => {
       const terminee =
-        m.home.score !== null && m.away.score !== null;
+  m.home.score != null && m.away.score != null;
 
     const date = new Date(m.kickoff_utc || (m.date + "T12:00:00"));
       return {
