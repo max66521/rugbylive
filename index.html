@@ -68,6 +68,33 @@ prod2:[
 const urls={top14:[["Calendrier officiel TOP 14","https://top14.lnr.fr/calendrier-et-resultats"],["Classement TOP 14","https://top14.lnr.fr/classement"]],prod2:[["Calendrier officiel PRO D2","https://prod2.lnr.fr/calendrier-et-resultats"],["Site officiel LNR","https://www.lnr.fr/"]],france:[["Programme officiel FFR","https://presse.ffr.fr/categories/equipes-de-france/saison-26-27-programme-des-equipes-de-france-a-xv"],["Billetterie XV de France","https://billetterie.ffr.fr/fr/XV-masculin"]]};
 let comp="top14",filter="all",view="matches";
 const initials=n=>n.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase();
+
+ function ouvrirMatch(id) {
+  const match = Object.values(data)
+    .flat()
+    .find(m => m.id === id);
+
+  if (!match) return;
+
+  document.getElementById("matches").hidden = true;
+
+  const details = document.getElementById("matchDetails");
+  details.hidden = false;
+
+  details.innerHTML = `
+    <button onclick="fermerMatch()">← Retour aux matchs</button>
+    <h2>${match.home} - ${match.away}</h2>
+    <h3>${match.status === "upcoming" ? "Match à venir" : match.hs + " - " + match.as}</h3>
+    <p>${match.date}</p>
+    <p>📍 ${match.venue}</p>
+    <p>Les détails du match seront affichés ici.</p>
+  `;
+}
+
+function fermerMatch() {
+  document.getElementById("matchDetails").hidden = true;
+  document.getElementById("matches").hidden = false;
+}
 function render(){
  document.getElementById("heading").textContent=({top14:"TOP 14",prod2:"PRO D2",france:"XV DE FRANCE"})[comp];
  document.getElementById("matches").hidden=view!=="matches";
@@ -81,7 +108,7 @@ const list = data[comp].filter(m => {
 });
  if(view==="matches"){
   document.getElementById("count").textContent=list.length+" rencontre(s) affichée(s)";
-  document.getElementById("matches").innerHTML=list.length?list.map(m=>`<article class="match"><div class="match-top"><span>${m.round}</span><span class="${m.status==="upcoming"?"tag":""}">${m.status==="upcoming"?"À VENIR":"TERMINÉ"}</span></div><div class="match-top"><span>${m.date}</span></div><div class="teams"><div class="team"><span class="crest">${initials(m.home)}</span><span>${m.home}</span></div><div class="score ${m.status==="upcoming"?"upcoming":""}">${m.status==="upcoming"?"VS":m.hs+" – "+m.as}</div><div class="team away"><span>${m.away}</span><span class="crest">${initials(m.away)}</span></div></div><div class="venue">📍 ${m.venue}</div></article>`).join(""):'<div class="empty">Aucun match dans cette catégorie pour le moment.</div>';
+  document.getElementById("matches").innerHTML=list.length?list.map(m=>`<article class="match" onclick="ouvrirMatch('${m.id}')"><div class="match-top"><span>${m.round}</span><span class="${m.status==="upcoming"?"tag":""}">${m.status==="upcoming"?"À VENIR":"TERMINÉ"}</span></div><div class="match-top"><span>${m.date}</span></div><div class="teams"><div class="team"><span class="crest">${initials(m.home)}</span><span>${m.home}</span></div><div class="score ${m.status==="upcoming"?"upcoming":""}">${m.status==="upcoming"?"VS":m.hs+" – "+m.as}</div><div class="team away"><span>${m.away}</span><span class="crest">${initials(m.away)}</span></div></div><div class="venue">📍 ${m.venue}</div></article>`).join(""):'<div class="empty">Aucun match dans cette catégorie pour le moment.</div>';
  } else if(tables[comp]){
   const rows=tables[comp]; document.getElementById("count").textContent=rows.length+" clubs classés";
   document.getElementById("standings").innerHTML=`<p class="tablecaption">Saison 2026/2027 · ${comp==="top14"?"Après la 12e journée":"Après la 15e journée"} · Classement général</p><div class="tablewrap"><table><thead><tr><th>Rang</th><th>Club</th><th class="num">Pts</th><th class="num">J</th><th class="num">V</th><th class="num">N</th><th class="num">D</th><th class="num">Bonus</th><th class="num">Diff.</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i<6?"zone-top":((comp==="top14"&&i===13)||(comp==="prod2"&&i>=14))?"zone-bottom":""}"><td class="rank">${i+1}</td><td class="club">${r[0]}</td><td class="num pts">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td><td class="num">${r[7]>0?"+":""}${r[7]}</td></tr>`).join("")}</tbody></table></div>`;
