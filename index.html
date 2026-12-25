@@ -166,14 +166,21 @@ render();
       return {
        id: m.id,
   dateTri: date.getTime(),
-  date: date.toLocaleString("fr-FR", {
-    weekday: "short",
-    day: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Paris"
-  }),
+  date: m.kickoff_utc
+  ? new Date(m.kickoff_utc).toLocaleString("fr-FR", {
+      weekday: "short",
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Paris"
+    })
+  : new Date(m.date + "T12:00:00").toLocaleDateString("fr-FR", {
+      weekday: "short",
+      day: "numeric",
+      month: "long",
+      timeZone: "Europe/Paris"
+    }),
         home: m.home.name,
         away: m.away.name,
         hs: m.home.score,
