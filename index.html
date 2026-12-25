@@ -112,7 +112,10 @@ function render(){
  document.getElementById("standings").hidden=view!=="standings";
  document.querySelectorAll(".viewtab").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
 const list = data[comp].filter(m => {
-  if (filter === "all") return true;
+  if (filter === "all") {
+  const aujourdHui = new Date();
+  return new Date(m.dateTri).toDateString() === aujourdHui.toDateString();
+}
  if (filter === "upcoming") return m.status === "upcoming" && m.dateTri > Date.now();
  if (filter === "results") {
   const maintenant = new Date();
