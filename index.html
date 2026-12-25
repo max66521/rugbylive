@@ -192,7 +192,12 @@ render();
     };
 
     const uniques = matchs =>
-      [...new Map(matchs.map(m => [m.id, m])).values()];
+  [...new Map(
+    matchs.map(m => [
+      `${m.home.name}-${m.away.name}-${m.date}`,
+      m
+    ])
+  ).values()];
 
     data.top14 = uniques(top.data || []).map(convertir);
     data.prod2 = uniques(pro.data || []).map(convertir);
