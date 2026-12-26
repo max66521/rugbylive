@@ -116,7 +116,7 @@ const list = data[comp].filter(m => {
   const aujourdHui = new Date();
   return new Date(m.dateTri).toDateString() === aujourdHui.toDateString();
 }
- if (filter === "upcoming") return m.status === "upcoming" && m.dateTri > Date.now();
+ if (filter === "upcoming") return m.dateTri > Date.now();
  if (filter === "results") {
   const maintenant = new Date();
   const mercredi = new Date(maintenant);
