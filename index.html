@@ -211,38 +211,36 @@ render();
       reponses.map(r => r.json())
     );
 
-    const convertir = m => {
-      const terminee =
-  m.home.score != null && m.away.score != null;
+   const convertir = m => {
+  const terminee =
+    m.home.score != null && m.away.score != null;
 
-    const date = new Date(m.kickoff_utc || (m.date + "T12:00:00"));
-      return {
-       id: m.id,
-  dateTri: date.getTime(),
-  date: m.kickoff_utc
-  ? new Date(m.kickoff_utc).toLocaleString("fr-FR", {
-      weekday: "short",
-      day: "numeric",
-      month: "long",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "Europe/Paris"
-    })
-  : new Date(m.date + "T12:00:00").toLocaleDateString("fr-FR", {
-      weekday: "short",
-      day: "numeric",
-      month: "long",
-      timeZone: "Europe/Paris"
-    }),
-        home: m.home.name,
-        away: m.away.name,
-        hs: m.home.score,
-        as: m.away.score,
-        venue: "Lieu non communiqué",
-        status: terminee ? "results" : "upcoming",
-        round: m.round || m.competition.name
-      };
-    };
+  const date = m.kickoff_utc
+    ? new Date(m.kickoff_utc)
+    : new Date(m.date);
+
+  return {
+    id: m.id,
+    dateTri: date.getTime(),
+    date: m.kickoff_utc
+      ? new Date(m.kickoff_utc).toLocaleString("fr-FR", {
+          weekday: "short",
+          day: "numeric",
+          month: "long",
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: "Europe/Paris"
+        })
+      : m.date,
+    home: m.home.name,
+    away: m.away.name,
+    hs: m.home.score,
+    as: m.away.score,
+    venue: "Lieu non communiqué",
+    status: terminee ? "results" : "upcoming",
+    round: m.round || m.competition.name
+  };
+};
 
     const uniques = matchs =>
   [...new Map(
@@ -253,6 +251,7 @@ render();
   ).values()];
 
     data.top14 = uniques(top.data || []).map(convertir);
+    console.log("MATCHS TOP 14 :", data.top14);
     data.prod2 = uniques(pro.data || []).map(convertir);
 
     data.france = uniques(france.data || [])
