@@ -263,10 +263,11 @@ render();
 
     render();
 
-  } catch (e) {
-    document.getElementById("count").textContent =
-      "Impossible de charger les données API.";
-  }
+ } catch (e) {
+  console.error("ERREUR API :", e);
+  document.getElementById("count").textContent =
+    "Erreur API : " + e.message;
+}
 }
 
 chargerMatchsAPI();
