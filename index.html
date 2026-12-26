@@ -75,25 +75,31 @@ const urls={top14:[["Calendrier officiel TOP 14","https://top14.lnr.fr/calendrie
 let comp="top14",filter="all",view="matches";
 
 const logos = {
-  "Toulouse": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Logo_Stade_cerne_noir.png/250px-Logo_Stade_cerne_noir.png",
+  "Toulouse": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
+  "Stade Toulousain": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
 
   "ASM Clermont Auvergne": "https://thumb.wikimedia.org/wikipedia/fr/thumb/a/a8/Logo_ASM_Clermont_Auvergne_2019.svg/960px-Logo_ASM_Clermont_Auvergne_2019.svg.png",
   "Clermont": "https://thumb.wikimedia.org/wikipedia/fr/thumb/a/a8/Logo_ASM_Clermont_Auvergne_2019.svg/960px-Logo_ASM_Clermont_Auvergne_2019.svg.png",
 
   "USA Perpignan": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/USA_Perpignan_%28logo%29.svg/1280px-USA_Perpignan_%28logo%29.svg.png",
 
-  "Aviron Bayonnais": "https://thumb.wikimedia.org/wikipedia/fr/thumb/1/1b/Logo_Aviron_Bayonnais_Rugby_-_2022.svg/3840px-Logo_Aviron_Bayonnais_Rugby_-_2022.svg.png",
+  "Aviron Bayonnais": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Aviron_Bayonnais_Logo.svg/1280px-Aviron_Bayonnais_Logo.svg.png",
+  "Bayonne": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Aviron_Bayonnais_Logo.svg/1280px-Aviron_Bayonnais_Logo.svg.png",
 
   "Castres Olympique": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4f/Logo_Castres_Olympique_2026.svg/1280px-Logo_Castres_Olympique_2026.svg.png",
 
   "LOU Rugby": "https://thumb.wikimedia.org/wikipedia/fr/thumb/2/25/Lyon_olympique_universitaire.svg/1280px-Lyon_olympique_universitaire.svg.png",
   "Lyon": "https://thumb.wikimedia.org/wikipedia/fr/thumb/2/25/Lyon_olympique_universitaire.svg/1280px-Lyon_olympique_universitaire.svg.png",
 
-  "Montpellier Hérault Rugby": "https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/960px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
+  "Montpellier Hérault Rugby": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Logo_Montpellier_H%C3%A9rault_Rugby_-_MHR.jpg",
+  "Montpellier HR": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Logo_Montpellier_H%C3%A9rault_Rugby_-_MHR.jpg",
+  "Montpellier": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Logo_Montpellier_H%C3%A9rault_Rugby_-_MHR.jpg",
 
   "Racing 92": "https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c7/Logo_Racing_92_2015.svg/3840px-Logo_Racing_92_2015.svg.png",
 
-  "RC Toulon": "https://thumb.wikimedia.org/wikipedia/fr/thumb/3/34/Logo_RC_Toulon_2015.svg/960px-Logo_RC_Toulon_2015.svg.png",
+  "RC Toulon": "https://commons.wikimedia.org/wiki/Special:FilePath/RCT_LOGO.png",
+  "RC Toulonnais": "https://commons.wikimedia.org/wiki/Special:FilePath/RCT_LOGO.png",
+  "RC Toulonnais Rugby": "https://commons.wikimedia.org/wiki/Special:FilePath/RCT_LOGO.png",
 
   "RC Vannes": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/74/Logo_RC_Vannes_-_2022.svg/250px-Logo_RC_Vannes_-_2022.svg.png",
   "Vannes": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/74/Logo_RC_Vannes_-_2022.svg/250px-Logo_RC_Vannes_-_2022.svg.png",
@@ -101,13 +107,15 @@ const logos = {
   "Section Paloise": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/54/Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg/1280px-Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg.png",
   "Pau": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/54/Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg/1280px-Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg.png",
 
-  "Stade Français Paris": "https://thumb.wikimedia.org/wikipedia/fr/thumb/0/0f/Logo_Stade_fran%C3%A7ais_PR_2018.svg/1920px-Logo_Stade_fran%C3%A7ais_PR_2018.svg.png",
+  "Stade Français Paris": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Stade_Fran%C3%A7ais_Paris.png/960px-Stade_Fran%C3%A7ais_Paris.png",
 
   "Stade Rochelais": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/44/Logo_Stade_rochelais_2016.svg/1920px-Logo_Stade_rochelais_2016.svg.png",
   "La Rochelle": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/44/Logo_Stade_rochelais_2016.svg/1920px-Logo_Stade_rochelais_2016.svg.png",
 
-  "Union Bordeaux-Bègles": "https://thumb.wikimedia.org/wikipedia/fr/thumb/3/30/Logo_Union_Bordeaux_B%C3%A8gles_2018.svg/1280px-Logo_Union_Bordeaux_B%C3%A8gles_2018.svg.png",
-  "Bordeaux Bègles": "https://thumb.wikimedia.org/wikipedia/fr/thumb/3/30/Logo_Union_Bordeaux_B%C3%A8gles_2018.svg/1280px-Logo_Union_Bordeaux_B%C3%A8gles_2018.svg.png"
+  "Union Bordeaux-Bègles": "https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+  "Bordeaux Bègles": "https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+  "Bordeaux Begles": "https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+  "Union Bordeaux Begles": "https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png"
 };
 
 const logoEquipe = nom => logos[nom] || "";
