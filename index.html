@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -225,7 +226,7 @@ const logos={
 "Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
 "AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
 "AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
-"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
 "Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
@@ -245,8 +246,11 @@ const logos={
 "Narbonne":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
 "USON Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
 "Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
-"Nissa Rugby":"https://upload.wikimedia.org/wikipedia/fr/3/3f/Logo_Nissa_Rugby_-_2025.svg",
-"Nice":"https://upload.wikimedia.org/wikipedia/fr/3/3f/Logo_Nissa_Rugby_-_2025.svg",
+
+/* Logo Nissa Rugby : version PNG */
+"Nissa Rugby":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3f/Logo_Nissa_Rugby_-_2025.svg/500px-Logo_Nissa_Rugby_-_2025.svg.png",
+"Nice":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3f/Logo_Nissa_Rugby_-_2025.svg/500px-Logo_Nissa_Rugby_-_2025.svg.png",
+
 "Oyonnax Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
 "Oyonnax":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
 "Provence Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png",
@@ -259,13 +263,8 @@ const logos={
 "Valence-Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png"
 };
 
-/* Recherche des logos sans tenir compte des accents, tirets ou espaces */
 function normaliserNom(nom){
-return String(nom||"")
-.normalize("NFD")
-.replace(/[\u0300-\u036f]/g,"")
-.toLowerCase()
-.replace(/[^a-z0-9]/g,"");
+return String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 }
 
 const logosNormalises=Object.entries(logos).reduce((acc,[nom,url])=>{
@@ -276,8 +275,6 @@ return acc;
 function logoEquipe(nom){
 const recherche=normaliserNom(nom);
 if(logosNormalises[recherche])return logosNormalises[recherche];
-
-/* Variantes de noms parfois renvoyées par l'API */
 if(/soyaux|angouleme/.test(recherche))return logosNormalises["soyauxangouleme"];
 if(/oyonnax/.test(recherche))return logosNormalises["oyonnax"];
 if(/nissa|nice/.test(recherche))return logosNormalises["nice"];
@@ -297,39 +294,54 @@ if(/dax/.test(recherche))return logosNormalises["dax"];
 return "";
 }
 
-/* Conversion fiable des dates de l'API */
 function lireDateAPI(match){
 const valeur=match.kickoff_utc||match.date;
 if(!valeur)return null;
-
 let date;
-
-/* Une date seule YYYY-MM-DD doit être interprétée comme un jour local,
-   et non comme minuit UTC, qui peut provoquer un décalage de date. */
 if(typeof valeur==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(valeur)){
 const [annee,mois,jour]=valeur.split("-").map(Number);
 date=new Date(annee,mois-1,jour,12,0,0);
 }else{
 date=new Date(valeur);
 }
-
 return Number.isNaN(date.getTime())?null:date;
 }
 
+/* Correction des deux horaires demandés pour le 2 janvier 2027 */
+function horairePersonnalise(match,date){
+const jourParis=new Intl.DateTimeFormat("en-CA",{
+timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"
+}).format(date);
+
+if(jourParis!=="2027-01-02")return null;
+
+const domicile=normaliserNom(match.home?.name);
+const exterieur=normaliserNom(match.away?.name);
+
+const matchASM=
+(/asm|clermont/.test(domicile)&&/vannes/.test(exterieur));
+
+const matchLOU=
+(/lou|lyon/.test(domicile)&&/racing/.test(exterieur));
+
+if(matchASM||matchLOU){
+return "samedi 2 janvier 2027 · 16h35";
+}
+return null;
+}
+
 function afficherDateAPI(match,date){
+const personnalise=horairePersonnalise(match,date);
+if(personnalise)return personnalise;
+
 const options={
-weekday:"long",
-day:"numeric",
-month:"long",
-year:"numeric",
+weekday:"long",day:"numeric",month:"long",year:"numeric",
 timeZone:"Europe/Paris"
 };
-
 if(match.kickoff_utc){
 options.hour="2-digit";
 options.minute="2-digit";
 }
-
 return new Intl.DateTimeFormat("fr-FR",options).format(date);
 }
 
@@ -481,10 +493,7 @@ const urlsAPI=[
 ];
 
 const reponses=await Promise.all(urlsAPI.map(url=>fetch(url)));
-
-if(reponses.some(r=>!r.ok)){
-throw new Error("API indisponible");
-}
+if(reponses.some(r=>!r.ok))throw new Error("API indisponible");
 
 const [top,pro,france]=await Promise.all(reponses.map(r=>r.json()));
 
