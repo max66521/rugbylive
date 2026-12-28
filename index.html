@@ -68,8 +68,6 @@ tr:last-child td{border-bottom:0}
 .links a{color:var(--blue);text-decoration:none;font-weight:700;font-size:13px}
 .links a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,calc((100vw - 1180px)/2));color:var(--muted);font-size:12px}
-
-/* FICHE DETAILLEE DU MATCH */
 .details{background:linear-gradient(145deg,#14263d,#0c192a);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px}
 .details-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .back-button{background:#1b3049;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700}
@@ -183,7 +181,6 @@ france:[["Programme officiel FFR","https://presse.ffr.fr/categories/equipes-de-f
 let comp="top14",filter="all",view="matches";
 
 const logos={
-/* TOP 14 */
 "Toulouse":"https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
 "Stade Toulousain":"https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
 "ASM Clermont Auvergne":"https://thumb.wikimedia.org/wikipedia/fr/thumb/a/a8/Logo_ASM_Clermont_Auvergne_2019.svg/960px-Logo_ASM_Clermont_Auvergne_2019.svg.png",
@@ -197,9 +194,9 @@ const logos={
 "Castres":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4f/Logo_Castres_Olympique_2026.svg/1280px-Logo_Castres_Olympique_2026.svg.png",
 "LOU Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/2/25/Lyon_olympique_universitaire.svg/1280px-Lyon_olympique_universitaire.svg.png",
 "Lyon":"https://thumb.wikimedia.org/wikipedia/fr/thumb/2/25/Lyon_olympique_universitaire.svg/1280px-Lyon_olympique_universitaire.svg.png",
-"Montpellier Hérault Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-"Montpellier HR":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-"Montpellier":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+"Montpellier Hérault Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
+"Montpellier HR":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
+"Montpellier":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
 "Racing 92":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c7/Logo_Racing_92_2015.svg/3840px-Logo_Racing_92_2015.svg.png",
 "Racing":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c7/Logo_Racing_92_2015.svg/3840px-Logo_Racing_92_2015.svg.png",
 "RC Toulon":"https://rctoulon.com/wp-content/uploads/2025/02/RCT_LOGO-1.png",
@@ -221,64 +218,120 @@ const logos={
 "Bordeaux Begles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
 "Union Bordeaux Begles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
 
-/* PRO D2 — 16 LOGOS FOURNIS */
-"SU Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-"Sporting Union Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-"Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-
-"Stade Aurillacois":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-
-"Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Biarritz":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"CA Brive":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/56/Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg/1280px-Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Brive":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/56/Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg/1280px-Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"Colomiers Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e9/Logo_Colomiers_Rugby_2008.svg/1280px-Logo_Colomiers_Rugby_2008.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Colomiers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e9/Logo_Colomiers_Rugby_2008.svg/1280px-Logo_Colomiers_Rugby_2008.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
+"SU Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
+"Sporting Union Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
+"Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
+"Stade Aurillacois":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
+"Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
+"AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
+"Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
+"Biarritz":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
+"CA Brive":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/56/Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg/1280px-Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg.png",
+"Brive":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/56/Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg/1280px-Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg.png",
+"Colomiers Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e9/Logo_Colomiers_Rugby_2008.svg/1280px-Logo_Colomiers_Rugby_2008.svg.png",
+"Colomiers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e9/Logo_Colomiers_Rugby_2008.svg/1280px-Logo_Colomiers_Rugby_2008.svg.png",
 "US Dax":"https://upload.wikimedia.org/wikipedia/fr/archive/7/7d/20211212183338%21Logo_US_Dax_Rugby_Landes_-_2018.svg",
 "Dax":"https://upload.wikimedia.org/wikipedia/fr/archive/7/7d/20211212183338%21Logo_US_Dax_Rugby_Landes_-_2018.svg",
-
-"FC Grenoble Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"FC Grenoble":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Grenoble":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"US Montauban":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/92/Logo_US_Montalbanaise_-_2017.svg/1280px-Logo_US_Montalbanaise_-_2017.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Montauban":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/92/Logo_US_Montalbanaise_-_2017.svg/1280px-Logo_US_Montalbanaise_-_2017.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
+"FC Grenoble Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png",
+"FC Grenoble":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png",
+"Grenoble":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png",
+"US Montauban":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/92/Logo_US_Montalbanaise_-_2017.svg/1280px-Logo_US_Montalbanaise_-_2017.svg.png",
+"Montauban":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/92/Logo_US_Montalbanaise_-_2017.svg/1280px-Logo_US_Montalbanaise_-_2017.svg.png",
 "RC Narbonnais":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
 "RC Narbonne":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
 "Narbonne":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
-
-"USON Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"Nissa Rugby":"https://upload.wikimedia.org/wikipedia/fr/3/3f/Logo_Nissa_Rugby_-_2025.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-"Nice":"https://upload.wikimedia.org/wikipedia/fr/3/3f/Logo_Nissa_Rugby_-_2025.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-
-"Oyonnax Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-"Oyonnax":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-
-"Provence Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Provence":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"Soyaux-Angoulême XV":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Soyaux-Angoulême":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-"Angoulême":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-
-"Valence Romans Drôme Rugby":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-"Valence Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original",
-"Valence-Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+"USON Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
+"Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
+"Nissa Rugby":"https://upload.wikimedia.org/wikipedia/fr/3/3f/Logo_Nissa_Rugby_-_2025.svg",
+"Nice":"https://upload.wikimedia.org/wikipedia/fr/3/3f/Logo_Nissa_Rugby_-_2025.svg",
+"Oyonnax Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
+"Oyonnax":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
+"Provence Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png",
+"Provence":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png",
+"Soyaux-Angoulême XV":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png",
+"Soyaux-Angoulême":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png",
+"Angoulême":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png",
+"Valence Romans Drôme Rugby":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png",
+"Valence Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png",
+"Valence-Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png"
 };
 
-const logoEquipe=nom=>logos[nom]||"";
+/* Recherche des logos sans tenir compte des accents, tirets ou espaces */
+function normaliserNom(nom){
+return String(nom||"")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.toLowerCase()
+.replace(/[^a-z0-9]/g,"");
+}
+
+const logosNormalises=Object.entries(logos).reduce((acc,[nom,url])=>{
+acc[normaliserNom(nom)]=url;
+return acc;
+},{});
+
+function logoEquipe(nom){
+const recherche=normaliserNom(nom);
+if(logosNormalises[recherche])return logosNormalises[recherche];
+
+/* Variantes de noms parfois renvoyées par l'API */
+if(/soyaux|angouleme/.test(recherche))return logosNormalises["soyauxangouleme"];
+if(/oyonnax/.test(recherche))return logosNormalises["oyonnax"];
+if(/nissa|nice/.test(recherche))return logosNormalises["nice"];
+if(/grenoble|fcg/.test(recherche))return logosNormalises["grenoble"];
+if(/beziers/.test(recherche))return logosNormalises["beziers"];
+if(/agen/.test(recherche))return logosNormalises["agen"];
+if(/aurillac/.test(recherche))return logosNormalises["aurillac"];
+if(/provence/.test(recherche))return logosNormalises["provence"];
+if(/valence.*romans|romans.*valence/.test(recherche))return logosNormalises["valenceromans"];
+if(/narbonne|narbonnais/.test(recherche))return logosNormalises["narbonnais"];
+if(/nevers/.test(recherche))return logosNormalises["nevers"];
+if(/montauban/.test(recherche))return logosNormalises["montauban"];
+if(/biarritz/.test(recherche))return logosNormalises["biarritz"];
+if(/colomiers/.test(recherche))return logosNormalises["colomiers"];
+if(/brive/.test(recherche))return logosNormalises["brive"];
+if(/dax/.test(recherche))return logosNormalises["dax"];
+return "";
+}
+
+/* Conversion fiable des dates de l'API */
+function lireDateAPI(match){
+const valeur=match.kickoff_utc||match.date;
+if(!valeur)return null;
+
+let date;
+
+/* Une date seule YYYY-MM-DD doit être interprétée comme un jour local,
+   et non comme minuit UTC, qui peut provoquer un décalage de date. */
+if(typeof valeur==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(valeur)){
+const [annee,mois,jour]=valeur.split("-").map(Number);
+date=new Date(annee,mois-1,jour,12,0,0);
+}else{
+date=new Date(valeur);
+}
+
+return Number.isNaN(date.getTime())?null:date;
+}
+
+function afficherDateAPI(match,date){
+const options={
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric",
+timeZone:"Europe/Paris"
+};
+
+if(match.kickoff_utc){
+options.hour="2-digit";
+options.minute="2-digit";
+}
+
+return new Intl.DateTimeFormat("fr-FR",options).format(date);
+}
 
 function ouvrirMatch(id){
 const match=Object.values(data).flat().find(m=>String(m.id)===String(id));
@@ -288,9 +341,7 @@ document.getElementById("matches").hidden=true;
 document.getElementById("standings").hidden=true;
 document.getElementById("matchDetails").hidden=false;
 
-const demonstration=
-/perpignan/i.test(match.home)&&/lou|lyon/i.test(match.away);
-
+const demonstration=/perpignan/i.test(match.home)&&/lou|lyon/i.test(match.away);
 let contenuEvenements="";
 
 if(demonstration){
@@ -353,13 +404,13 @@ if(!m.dateTri)return false;
 const aujourdHui=new Date();
 return new Date(m.dateTri).toDateString()===aujourdHui.toDateString();
 }
-if(filter==="upcoming")return m.dateTri>Date.now();
+if(filter==="upcoming")return m.dateTri&&m.dateTri>Date.now();
 if(filter==="results"){
 const maintenant=new Date();
 const mercredi=new Date(maintenant);
 mercredi.setDate(mercredi.getDate()+(3-mercredi.getDay()+7)%7);
 mercredi.setHours(23,59,59,999);
-return m.status==="results"&&m.dateTri<=mercredi.getTime();
+return m.status==="results"&&m.dateTri&&m.dateTri<=mercredi.getTime();
 }
 return true;
 });
@@ -371,9 +422,9 @@ document.getElementById("matches").innerHTML=list.length?list.map(m=>`
 <div class="match-top"><span>${m.round||""}</span><span class="${m.status==="upcoming"?"tag":""}">${m.status==="upcoming"?"À VENIR":"TERMINÉ"}</span></div>
 <div class="match-top"><span>${m.date}</span></div>
 <div class="teams">
-<div class="team"><span class="crest"><img src="${logoEquipe(m.home)}" alt="${m.home}"></span><span>${m.home}</span></div>
+<div class="team"><span class="crest">${logoEquipe(m.home)?`<img src="${logoEquipe(m.home)}" alt="${m.home}">`:""}</span><span>${m.home}</span></div>
 <div class="score ${m.status==="upcoming"?"upcoming":""}">${m.status==="upcoming"?"VS":m.hs+" – "+m.as}</div>
-<div class="team away"><span>${m.away}</span><span class="crest"><img src="${logoEquipe(m.away)}" alt="${m.away}"></span></div>
+<div class="team away"><span>${m.away}</span><span class="crest">${logoEquipe(m.away)?`<img src="${logoEquipe(m.away)}" alt="${m.away}">`:""}</span></div>
 </div>
 <div class="venue">📍 ${m.venue||"Lieu non communiqué"}</div>
 </article>`).join(""):'<div class="empty">Aucun match dans cette catégorie pour le moment.</div>';
@@ -415,7 +466,10 @@ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===
 render();
 }));
 
-document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{
+weekday:"long",day:"numeric",month:"long",year:"numeric"
+}).format(new Date());
+
 render();
 
 async function chargerMatchsAPI(){
@@ -435,22 +489,22 @@ throw new Error("API indisponible");
 const [top,pro,france]=await Promise.all(reponses.map(r=>r.json()));
 
 const convertir=m=>{
+const date=lireDateAPI(m);
+if(!date)return null;
+
 const terminee=m.home.score!=null&&m.away.score!=null;
-const date=m.kickoff_utc?new Date(m.kickoff_utc):new Date(m.date);
 
 return{
 id:m.id,
 dateTri:date.getTime(),
-date:m.kickoff_utc?new Date(m.kickoff_utc).toLocaleString("fr-FR",{
-weekday:"short",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"
-}):m.date,
+date:afficherDateAPI(m,date),
 home:m.home.name,
 away:m.away.name,
 hs:m.home.score,
 as:m.away.score,
 venue:m.venue?.name||"Lieu non communiqué",
 status:terminee?"results":"upcoming",
-round:m.round||m.competition.name
+round:m.round||m.competition?.name||""
 };
 };
 
@@ -458,11 +512,11 @@ const uniques=matchs=>[...new Map(matchs.map(m=>[
 `${m.home.name}-${m.away.name}-${m.date}`,m
 ])).values()];
 
-data.top14=uniques(top.data||[]).map(convertir);
-data.prod2=uniques(pro.data||[]).map(convertir);
+data.top14=uniques(top.data||[]).map(convertir).filter(Boolean);
+data.prod2=uniques(pro.data||[]).map(convertir).filter(Boolean);
 data.france=uniques(france.data||[]).filter(m=>
 /france/i.test(m.home.name)||/france/i.test(m.away.name)
-).map(convertir);
+).map(convertir).filter(Boolean);
 
 render();
 
