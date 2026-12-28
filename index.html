@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -90,6 +88,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 </style>
 </head>
 <body>
+
 <header>
 <div>
 <div class="brand">RUGBY<span>LIVE</span></div>
@@ -153,10 +152,7 @@ top14:[
 {date:"Sam. 19 décembre",home:"Stade Français",away:"Stade Toulousain",hs:32,as:28,venue:"Stade Jean-Bouin",status:"results",round:"J12"},
 {date:"Sam. 5 décembre",home:"Stade Toulousain",away:"Racing 92",hs:29,as:12,venue:"Stade Ernest-Wallon",status:"results",round:"J11"}
 ],
-prod2:[
-{date:"Ven. 26 décembre · horaires à confirmer",home:"Journée de PRO D2",away:"Calendrier officiel",hs:null,as:null,venue:"Consulter le calendrier LNR",status:"upcoming",round:"J15"},
-{date:"Saison 2026/2027",home:"Tous les clubs",away:"Résultats complets",hs:null,as:null,venue:"Calendrier et classement officiels",status:"upcoming",round:"PRO D2"}
-],
+prod2:[],
 france:[
 {date:"Sam. 6 février 2027 · 17h40",home:"France",away:"Pays de Galles",hs:null,as:null,venue:"Stade de France · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
 {date:"Dim. 14 février 2027 · 16h10",home:"Angleterre",away:"France",hs:null,as:null,venue:"Twickenham · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
@@ -164,6 +160,20 @@ france:[
 {date:"Sam. 6 mars 2027 · 15h10",home:"Italie",away:"France",hs:null,as:null,venue:"Stadio Olimpico · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
 {date:"Sam. 13 mars 2027 · 21h10",home:"Irlande",away:"France",hs:null,as:null,venue:"Aviva Stadium · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"}
 ]};
+
+/* Rencontres de PRO D2 : horaires transmis */
+const calendrierProD2=[
+{ id:"prod2-60986",dateTri:new Date(2027,0,7,21,0).getTime(),date:"Jeudi 7 janvier 2027 · 21h00",home:"Soyaux-Angoulême",away:"Oyonnax",venue:"Stade Chanzy",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60988",dateTri:new Date(2027,0,8,19,0).getTime(),date:"Vendredi 8 janvier 2027 · 19h00",home:"Colomiers",away:"Brive",venue:"Stade Michel-Bendichou",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60984",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Agen",away:"Nevers",venue:"Stade Armandie",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60989",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Grenoble",away:"Béziers",venue:"Stade des Alpes",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60990",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Narbonne",away:"Montauban",venue:"Parc des Sports et de l'Amitié",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60991",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Nice",away:"Dax",venue:"Stade Marcel-Volot",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60985",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Provence Rugby",away:"Valence Romans",venue:"Stade Maurice-David",round:"PRO D2",status:"upcoming",hs:null,as:null},
+{ id:"prod2-60987",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Biarritz",away:"Aurillac",venue:"Parc des Sports d'Aguiléra",round:"PRO D2",status:"upcoming",hs:null,as:null}
+];
+
+data.prod2=calendrierProD2;
 
 const tables={
 top14:[
@@ -226,7 +236,7 @@ const logos={
 "Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
 "AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
 "AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
-"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
+"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
 "Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
@@ -247,9 +257,9 @@ const logos={
 "USON Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
 "Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
 
-/* Logo Nissa Rugby : version PNG */
-"Nissa Rugby":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3f/Logo_Nissa_Rugby_-_2025.svg/500px-Logo_Nissa_Rugby_-_2025.svg.png",
-"Nice":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3f/Logo_Nissa_Rugby_-_2025.svg/500px-Logo_Nissa_Rugby_-_2025.svg.png",
+/* Logo officiel fourni par Rugbyrama : Nissa Rugby, identifiant 177 */
+"Nissa Rugby":"https://media.api.idalgo.idalgo-hosting.com/Sport/Rugby/Team/Logo/32x32/logo_177.png",
+"Nice":"https://media.api.idalgo.idalgo-hosting.com/Sport/Rugby/Team/Logo/32x32/logo_177.png",
 
 "Oyonnax Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
 "Oyonnax":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
@@ -284,7 +294,7 @@ if(/agen/.test(recherche))return logosNormalises["agen"];
 if(/aurillac/.test(recherche))return logosNormalises["aurillac"];
 if(/provence/.test(recherche))return logosNormalises["provence"];
 if(/valence.*romans|romans.*valence/.test(recherche))return logosNormalises["valenceromans"];
-if(/narbonne|narbonnais/.test(recherche))return logosNormalises["narbonnais"];
+if(/narbonne|narbonnais/.test(recherche))return logosNormalises["narbonne"];
 if(/nevers/.test(recherche))return logosNormalises["nevers"];
 if(/montauban/.test(recherche))return logosNormalises["montauban"];
 if(/biarritz/.test(recherche))return logosNormalises["biarritz"];
@@ -307,33 +317,7 @@ date=new Date(valeur);
 return Number.isNaN(date.getTime())?null:date;
 }
 
-/* Correction des deux horaires demandés pour le 2 janvier 2027 */
-function horairePersonnalise(match,date){
-const jourParis=new Intl.DateTimeFormat("en-CA",{
-timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"
-}).format(date);
-
-if(jourParis!=="2027-01-02")return null;
-
-const domicile=normaliserNom(match.home?.name);
-const exterieur=normaliserNom(match.away?.name);
-
-const matchASM=
-(/asm|clermont/.test(domicile)&&/vannes/.test(exterieur));
-
-const matchLOU=
-(/lou|lyon/.test(domicile)&&/racing/.test(exterieur));
-
-if(matchASM||matchLOU){
-return "samedi 2 janvier 2027 · 16h35";
-}
-return null;
-}
-
 function afficherDateAPI(match,date){
-const personnalise=horairePersonnalise(match,date);
-if(personnalise)return personnalise;
-
 const options={
 weekday:"long",day:"numeric",month:"long",year:"numeric",
 timeZone:"Europe/Paris"
@@ -410,22 +394,25 @@ document.getElementById("matches").hidden=view!=="matches";
 document.getElementById("standings").hidden=view!=="standings";
 document.querySelectorAll(".viewtab").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
 
-const list=data[comp].filter(m=>{
+const maintenant=Date.now();
+
+const list=data[comp]
+.filter(m=>{
 if(filter==="all"){
 if(!m.dateTri)return false;
-const aujourdHui=new Date();
-return new Date(m.dateTri).toDateString()===aujourdHui.toDateString();
+return new Date(m.dateTri).toDateString()===new Date().toDateString();
 }
-if(filter==="upcoming")return m.dateTri&&m.dateTri>Date.now();
+if(filter==="upcoming")return m.dateTri&&m.dateTri>maintenant;
 if(filter==="results"){
-const maintenant=new Date();
-const mercredi=new Date(maintenant);
+const maintenantDate=new Date();
+const mercredi=new Date(maintenantDate);
 mercredi.setDate(mercredi.getDate()+(3-mercredi.getDay()+7)%7);
 mercredi.setHours(23,59,59,999);
 return m.status==="results"&&m.dateTri&&m.dateTri<=mercredi.getTime();
 }
 return true;
-});
+})
+.sort((a,b)=>(a.dateTri||0)-(b.dateTri||0));
 
 if(view==="matches"){
 document.getElementById("count").textContent=list.length+" rencontre(s) affichée(s)";
@@ -434,9 +421,9 @@ document.getElementById("matches").innerHTML=list.length?list.map(m=>`
 <div class="match-top"><span>${m.round||""}</span><span class="${m.status==="upcoming"?"tag":""}">${m.status==="upcoming"?"À VENIR":"TERMINÉ"}</span></div>
 <div class="match-top"><span>${m.date}</span></div>
 <div class="teams">
-<div class="team"><span class="crest">${logoEquipe(m.home)?`<img src="${logoEquipe(m.home)}" alt="${m.home}">`:""}</span><span>${m.home}</span></div>
+<div class="team"><span class="crest">${logoEquipe(m.home)?`<img src="${logoEquipe(m.home)}" alt="${m.home}" onerror="this.style.display='none'">`:""}</span><span>${m.home}</span></div>
 <div class="score ${m.status==="upcoming"?"upcoming":""}">${m.status==="upcoming"?"VS":m.hs+" – "+m.as}</div>
-<div class="team away"><span>${m.away}</span><span class="crest">${logoEquipe(m.away)?`<img src="${logoEquipe(m.away)}" alt="${m.away}">`:""}</span></div>
+<div class="team away"><span>${m.away}</span><span class="crest">${logoEquipe(m.away)?`<img src="${logoEquipe(m.away)}" alt="${m.away}" onerror="this.style.display='none'">`:""}</span></div>
 </div>
 <div class="venue">📍 ${m.venue||"Lieu non communiqué"}</div>
 </article>`).join(""):'<div class="empty">Aucun match dans cette catégorie pour le moment.</div>';
@@ -518,11 +505,23 @@ round:m.round||m.competition?.name||""
 };
 
 const uniques=matchs=>[...new Map(matchs.map(m=>[
-`${m.home.name}-${m.away.name}-${m.date}`,m
+`${normaliserNom(m.home.name)}-${normaliserNom(m.away.name)}-${m.date}`,m
 ])).values()];
 
 data.top14=uniques(top.data||[]).map(convertir).filter(Boolean);
-data.prod2=uniques(pro.data||[]).map(convertir).filter(Boolean);
+
+/* Les horaires confirmés manuellement remplacent les doublons de l'API. */
+const matchsProAPI=uniques(pro.data||[])
+.map(convertir)
+.filter(Boolean)
+.filter(m=>!calendrierProD2.some(f=>
+normaliserNom(f.home)===normaliserNom(m.home)&&
+normaliserNom(f.away)===normaliserNom(m.away)
+));
+
+data.prod2=[...matchsProAPI,...calendrierProD2]
+.sort((a,b)=>a.dateTri-b.dateTri);
+
 data.france=uniques(france.data||[]).filter(m=>
 /france/i.test(m.home.name)||/france/i.test(m.away.name)
 ).map(convertir).filter(Boolean);
@@ -531,7 +530,10 @@ render();
 
 }catch(e){
 console.error("ERREUR API :",e);
-document.getElementById("count").textContent="Erreur API : "+e.message;
+/* Les huit matchs Pro D2 saisis restent visibles même si l'API est indisponible. */
+data.prod2=calendrierProD2;
+render();
+document.getElementById("count").textContent="Calendrier Pro D2 affiché · API : "+e.message;
 }
 }
 
