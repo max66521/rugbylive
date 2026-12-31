@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -84,6 +83,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 .event-success{color:var(--green)}
 .event-fail{color:var(--red)}
 .demo-warning{background:#382b17;border:1px solid #80602b;color:#f5d69a;padding:11px 13px;border-radius:9px;font-size:12px;margin-top:18px}
+.standings-update{color:var(--muted);font-size:11px;margin:0 0 10px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.team{font-size:13px}.hero{align-items:start}.date{width:100%}header{padding:18px 20px}.details-score{font-size:34px}}
 [hidden]{display:none!important}
 </style>
@@ -174,7 +174,8 @@ const calendrierProD2=[
 ];
 data.prod2=calendrierProD2;
 
-const tables={
+/* Classements de secours : utilisés si l'API ne répond pas */
+let tables={
 top14:[
 ["Section Paloise",42,12,9,0,3,6,151],["Stade Toulousain",38,12,8,0,4,6,68],["LOU Rugby",36,12,8,0,4,4,44],["Montpellier HR",33,12,7,0,5,5,91],["Union Bordeaux-Bègles",32,12,7,0,5,4,59],["RC Toulon",31,12,6,0,6,7,17],["Aviron Bayonnais",30,12,6,0,6,6,17],["ASM Clermont",28,12,6,0,6,4,-2],["Stade Rochelais",26,12,6,0,6,2,-34],["Stade Français Paris",25,12,5,1,6,3,-52],["Racing 92",23,12,5,0,7,3,-66],["Castres Olympique",19,12,4,0,8,3,-98],["USA Perpignan",16,12,3,0,9,4,-129],["RC Vannes",16,12,3,1,8,2,-66]
 ],
@@ -189,6 +190,10 @@ france:[["Programme officiel FFR","https://presse.ffr.fr/categories/equipes-de-f
 };
 
 let comp="top14",filter="all",view="matches";
+const DUREE_CACHE_CLASSEMENT=6*60*60*1000;
+const CACHE_PREFIXE="rugbyLiveClassement_";
+const datesClassement={top14:null,prod2:null};
+const chargementsClassement={top14:false,prod2:false};
 
 const logos={
 "Toulouse":"https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
@@ -234,7 +239,7 @@ const logos={
 "Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
 "AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
 "AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
-"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
 "Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
@@ -272,7 +277,6 @@ function normaliserNom(nom){
 return String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 }
 
-/* Regroupe les variantes de noms d'un même club */
 function nomClubCanonique(nom){
 const n=normaliserNom(nom);
 if(/soyaux|angouleme/.test(n))return "soyauxangouleme";
@@ -306,7 +310,6 @@ const canonique=nomClubCanonique(nom);
 return logosNormalises[canonique]||"";
 }
 
-/* Transforme 14, J14 ou Round 14 en J14 */
 function formaterJournee(valeur,competition){
 if(valeur===null||valeur===undefined||valeur==="")return "";
 const texte=String(valeur);
@@ -335,6 +338,127 @@ options.hour="2-digit";
 options.minute="2-digit";
 }
 return new Intl.DateTimeFormat("fr-FR",options).format(date);
+}
+
+/* Récupération des classements automatiques */
+function extraireTableauClassement(reponse){
+let resultat=reponse?.data??reponse?.standings??reponse?.table??reponse;
+if(resultat&& !Array.isArray(resultat)){
+resultat=resultat.standings??resultat.table??resultat.rows??resultat.data??resultat;
+}
+return Array.isArray(resultat)?resultat:[];
+}
+
+function valeurNombre(objet,noms,defaut=0){
+for(const nom of noms){
+const valeur=objet?.[nom];
+if(valeur!==undefined&&valeur!==null&&valeur!==""){
+const nombre=Number(valeur);
+if(Number.isFinite(nombre))return nombre;
+}
+}
+return defaut;
+}
+
+function convertirClassement(reponse){
+const lignes=extraireTableauClassement(reponse);
+return lignes.map((ligne,index)=>{
+const equipe=ligne.team??ligne.club??ligne.competitor??ligne.participant??{};
+const nom=typeof equipe==="string"?equipe:
+(equipe.name??equipe.common_name??equipe.short_name??ligne.team_name??ligne.name??"");
+if(!nom)return null;
+
+const joues=valeurNombre(ligne,["played","matches_played","p","games"]);
+const victoires=valeurNombre(ligne,["won","wins","w"]);
+const nuls=valeurNombre(ligne,["drawn","draws","d"]);
+const defaites=valeurNombre(ligne,["lost","losses","l"]);
+const pointsPour=valeurNombre(ligne,["points_for","points_scored","pf"]);
+const pointsContre=valeurNombre(ligne,["points_against","points_conceded","pa"]);
+const difference=valeurNombre(ligne,["difference","points_difference","diff","pd"],pointsPour-pointsContre);
+const bonus=valeurNombre(ligne,["bonus","bonus_points","bp"]);
+const points=valeurNombre(ligne,["total","points","league_points","pts"]);
+
+return{
+rang:valeurNombre(ligne,["position","rank","pos"],index+1),
+ligne:[nom,points,joues,victoires,nuls,defaites,bonus,difference]
+};
+}).filter(Boolean).sort((a,b)=>a.rang-b.rang).map(x=>x.ligne);
+}
+
+function afficherDateClassement(date){
+if(!date)return "Date de mise à jour indisponible";
+return "Dernière mise à jour : "+new Intl.DateTimeFormat("fr-FR",{
+day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"
+}).format(new Date(date));
+}
+
+function lireCacheClassement(competition){
+try{
+const contenu=localStorage.getItem(CACHE_PREFIXE+competition);
+if(!contenu)return false;
+const cache=JSON.parse(contenu);
+if(!cache||!Array.isArray(cache.rows)||!cache.savedAt)return false;
+tables[competition]=cache.rows;
+datesClassement[competition]=cache.updatedAt||cache.savedAt;
+return Date.now()-cache.savedAt<DUREE_CACHE_CLASSEMENT;
+}catch(e){
+console.warn("Cache classement illisible :",e);
+return false;
+}
+}
+
+async function chargerClassement(competition,forcer=false){
+if(!["top14","prod2"].includes(competition))return;
+if(chargementsClassement[competition])return;
+
+const cacheValide=lireCacheClassement(competition);
+if(cacheValide&&!forcer){
+if(comp===competition&&view==="standings")render();
+return;
+}
+
+chargementsClassement[competition]=true;
+if(comp===competition&&view==="standings"){
+document.getElementById("count").textContent="Actualisation du classement...";
+}
+
+const identifiants={top14:"cp_1ACRS3C",prod2:"cp_1KQ4HZ9"};
+
+try{
+const reponse=await fetch(
+"/.netlify/functions/rugby?type=standings&competition="+identifiants[competition],
+{cache:"no-store"}
+);
+if(!reponse.ok)throw new Error("Réponse serveur "+reponse.status);
+
+const resultat=await reponse.json();
+if(resultat.error)throw new Error(resultat.error);
+
+const lignes=convertirClassement(resultat);
+if(!lignes.length)throw new Error("Aucune ligne de classement reçue");
+
+tables[competition]=lignes;
+datesClassement[competition]=resultat.updated_at||new Date().toISOString();
+
+try{
+localStorage.setItem(CACHE_PREFIXE+competition,JSON.stringify({
+rows:lignes,
+savedAt:Date.now(),
+updatedAt:datesClassement[competition]
+}));
+}catch(e){
+console.warn("Impossible de sauvegarder le cache :",e);
+}
+
+}catch(e){
+console.error("Erreur classement "+competition+" :",e);
+if(!tables[competition]||!tables[competition].length){
+lireCacheClassement(competition);
+}
+}finally{
+chargementsClassement[competition]=false;
+if(comp===competition&&view==="standings")render();
+}
 }
 
 function ouvrirMatch(id){
@@ -415,9 +539,14 @@ document.getElementById("matches").innerHTML=list.length?list.map(m=>`
 
 }else if(tables[comp]){
 const rows=tables[comp];
+const dateTexte=datesClassement[comp]
+?afficherDateClassement(datesClassement[comp])
+:"Classement de secours · En attente des données automatiques";
+
 document.getElementById("count").textContent=rows.length+" clubs classés";
 document.getElementById("standings").innerHTML=`
-<p class="tablecaption">Saison 2026/2027 · ${comp==="top14"?"Après la 12e journée":"Après la 15e journée"} · Classement général</p>
+<p class="tablecaption">Saison 2026/2027 · Classement général</p>
+<p class="standings-update">${dateTexte}</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Rang</th><th>Club</th><th class="num">Pts</th><th class="num">J</th><th class="num">V</th><th class="num">N</th><th class="num">D</th><th class="num">Bonus</th><th class="num">Diff.</th></tr></thead>
 <tbody>${rows.map((r,i)=>`
@@ -441,6 +570,9 @@ render();
 document.querySelectorAll(".viewtab").forEach(b=>b.addEventListener("click",()=>{
 view=b.dataset.view;
 render();
+if(view==="standings"&&(comp==="top14"||comp==="prod2")){
+chargerClassement(comp);
+}
 }));
 
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
@@ -452,6 +584,10 @@ render();
 document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{
 weekday:"long",day:"numeric",month:"long",year:"numeric"
 }).format(new Date());
+
+/* Chargement des anciens classements en mémoire */
+lireCacheClassement("top14");
+lireCacheClassement("prod2");
 
 render();
 
@@ -499,8 +635,6 @@ data.top14=uniques(top.data||[])
 .map(m=>convertir(m,"top14"))
 .filter(Boolean);
 
-/* On retire de l'API les rencontres déjà présentes dans le calendrier manuel.
-   La comparaison utilise les noms normalisés des deux clubs. */
 const matchsProAPI=uniques(pro.data||[])
 .filter(m=>{
 const domicile=nomClubCanonique(m.home.name);
@@ -513,7 +647,6 @@ nomClubCanonique(f.away)===exterieur
 .map(m=>convertir(m,"prod2"))
 .filter(Boolean);
 
-/* Les rencontres manuelles sont prioritaires : aucun doublon ajouté. */
 data.prod2=[...matchsProAPI,...calendrierProD2]
 .sort((a,b)=>(a.dateTri||0)-(b.dateTri||0));
 
@@ -527,13 +660,14 @@ render();
 
 }catch(e){
 console.error("ERREUR API :",e);
-/* Calendrier manuel conservé lorsque l'API est indisponible. */
 data.prod2=calendrierProD2;
 render();
 document.getElementById("count").textContent="Calendrier Pro D2 affiché · API : "+e.message;
 }
 }
 
+/* Les calendriers se chargent comme avant.
+   Les classements se chargent automatiquement à l'ouverture de l'onglet Classement. */
 chargerMatchsAPI();
 </script>
 </body>
