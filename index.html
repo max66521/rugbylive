@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -88,7 +89,6 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 </style>
 </head>
 <body>
-
 <header>
 <div>
 <div class="brand">RUGBY<span>LIVE</span></div>
@@ -161,18 +161,17 @@ france:[
 {date:"Sam. 13 mars 2027 · 21h10",home:"Irlande",away:"France",hs:null,as:null,venue:"Aviva Stadium · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"}
 ]};
 
-/* Rencontres de PRO D2 : horaires transmis */
+/* Calendrier Pro D2 : les huit matchs de la J16 */
 const calendrierProD2=[
-{ id:"prod2-60986",dateTri:new Date(2027,0,7,21,0).getTime(),date:"Jeudi 7 janvier 2027 · 21h00",home:"Soyaux-Angoulême",away:"Oyonnax",venue:"Stade Chanzy",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60988",dateTri:new Date(2027,0,8,19,0).getTime(),date:"Vendredi 8 janvier 2027 · 19h00",home:"Colomiers",away:"Brive",venue:"Stade Michel-Bendichou",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60984",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Agen",away:"Nevers",venue:"Stade Armandie",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60989",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Grenoble",away:"Béziers",venue:"Stade des Alpes",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60990",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Narbonne",away:"Montauban",venue:"Parc des Sports et de l'Amitié",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60991",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Nice",away:"Dax",venue:"Stade Marcel-Volot",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60985",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Provence Rugby",away:"Valence Romans",venue:"Stade Maurice-David",round:"PRO D2",status:"upcoming",hs:null,as:null},
-{ id:"prod2-60987",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Biarritz",away:"Aurillac",venue:"Parc des Sports d'Aguiléra",round:"PRO D2",status:"upcoming",hs:null,as:null}
+{id:"prod2-60986",dateTri:new Date(2027,0,7,21,0).getTime(),date:"Jeudi 7 janvier 2027 · 21h00",home:"Soyaux-Angoulême",away:"Oyonnax",venue:"Stade Chanzy",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60988",dateTri:new Date(2027,0,8,19,0).getTime(),date:"Vendredi 8 janvier 2027 · 19h00",home:"Colomiers",away:"Brive",venue:"Stade Michel-Bendichou",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60984",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Agen",away:"Nevers",venue:"Stade Armandie",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60989",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Grenoble",away:"Béziers",venue:"Stade des Alpes",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60990",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Narbonne",away:"Montauban",venue:"Parc des Sports et de l'Amitié",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60991",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Nice",away:"Dax",venue:"Stade Marcel-Volot",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60985",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Provence Rugby",away:"Valence Romans",venue:"Stade Maurice-David",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60987",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Biarritz",away:"Aurillac",venue:"Parc des Sports d'Aguiléra",round:"J16",status:"upcoming",hs:null,as:null}
 ];
-
 data.prod2=calendrierProD2;
 
 const tables={
@@ -228,7 +227,6 @@ const logos={
 "Bordeaux Bègles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
 "Bordeaux Begles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
 "Union Bordeaux Begles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
-
 "SU Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
 "Sporting Union Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
 "Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
@@ -256,11 +254,8 @@ const logos={
 "Narbonne":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
 "USON Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
 "Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
-
-/* Logo officiel fourni par Rugbyrama : Nissa Rugby, identifiant 177 */
 "Nissa Rugby":"https://media.api.idalgo.idalgo-hosting.com/Sport/Rugby/Team/Logo/32x32/logo_177.png",
 "Nice":"https://media.api.idalgo.idalgo-hosting.com/Sport/Rugby/Team/Logo/32x32/logo_177.png",
-
 "Oyonnax Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
 "Oyonnax":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
 "Provence Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png",
@@ -277,6 +272,28 @@ function normaliserNom(nom){
 return String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 }
 
+/* Regroupe les variantes de noms d'un même club */
+function nomClubCanonique(nom){
+const n=normaliserNom(nom);
+if(/soyaux|angouleme/.test(n))return "soyauxangouleme";
+if(/oyonnax/.test(n))return "oyonnax";
+if(/grenoble|fcg/.test(n))return "grenoble";
+if(/beziers/.test(n))return "beziers";
+if(/colomiers/.test(n))return "colomiers";
+if(/brive/.test(n))return "brive";
+if(/biarritz/.test(n))return "biarritz";
+if(/aurillac/.test(n))return "aurillac";
+if(/nissa|nice/.test(n))return "nice";
+if(/dax/.test(n))return "dax";
+if(/agen/.test(n))return "agen";
+if(/nevers/.test(n))return "nevers";
+if(/narbonne|narbonnais/.test(n))return "narbonne";
+if(/montauban/.test(n))return "montauban";
+if(/provence/.test(n))return "provence";
+if(/valence.*romans|romans.*valence/.test(n))return "valenceromans";
+return n;
+}
+
 const logosNormalises=Object.entries(logos).reduce((acc,[nom,url])=>{
 acc[normaliserNom(nom)]=url;
 return acc;
@@ -285,22 +302,16 @@ return acc;
 function logoEquipe(nom){
 const recherche=normaliserNom(nom);
 if(logosNormalises[recherche])return logosNormalises[recherche];
-if(/soyaux|angouleme/.test(recherche))return logosNormalises["soyauxangouleme"];
-if(/oyonnax/.test(recherche))return logosNormalises["oyonnax"];
-if(/nissa|nice/.test(recherche))return logosNormalises["nice"];
-if(/grenoble|fcg/.test(recherche))return logosNormalises["grenoble"];
-if(/beziers/.test(recherche))return logosNormalises["beziers"];
-if(/agen/.test(recherche))return logosNormalises["agen"];
-if(/aurillac/.test(recherche))return logosNormalises["aurillac"];
-if(/provence/.test(recherche))return logosNormalises["provence"];
-if(/valence.*romans|romans.*valence/.test(recherche))return logosNormalises["valenceromans"];
-if(/narbonne|narbonnais/.test(recherche))return logosNormalises["narbonne"];
-if(/nevers/.test(recherche))return logosNormalises["nevers"];
-if(/montauban/.test(recherche))return logosNormalises["montauban"];
-if(/biarritz/.test(recherche))return logosNormalises["biarritz"];
-if(/colomiers/.test(recherche))return logosNormalises["colomiers"];
-if(/brive/.test(recherche))return logosNormalises["brive"];
-if(/dax/.test(recherche))return logosNormalises["dax"];
+const canonique=nomClubCanonique(nom);
+return logosNormalises[canonique]||"";
+}
+
+/* Transforme 14, J14 ou Round 14 en J14 */
+function formaterJournee(valeur,competition){
+if(valeur===null||valeur===undefined||valeur==="")return "";
+const texte=String(valeur);
+const trouve=texte.match(/\d+/);
+if(trouve)return "J"+trouve[0];
 return "";
 }
 
@@ -318,10 +329,7 @@ return Number.isNaN(date.getTime())?null:date;
 }
 
 function afficherDateAPI(match,date){
-const options={
-weekday:"long",day:"numeric",month:"long",year:"numeric",
-timeZone:"Europe/Paris"
-};
+const options={weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Paris"};
 if(match.kickoff_utc){
 options.hour="2-digit";
 options.minute="2-digit";
@@ -332,7 +340,6 @@ return new Intl.DateTimeFormat("fr-FR",options).format(date);
 function ouvrirMatch(id){
 const match=Object.values(data).flat().find(m=>String(m.id)===String(id));
 if(!match)return;
-
 document.getElementById("matches").hidden=true;
 document.getElementById("standings").hidden=true;
 document.getElementById("matchDetails").hidden=false;
@@ -342,37 +349,16 @@ let contenuEvenements="";
 
 if(demonstration){
 contenuEvenements=`
-<div class="event">
-<div class="event-minute">23'</div>
-<div class="event-body">
-<div class="event-name event-success">ESSAI — Sevu Reece</div>
-<div class="event-description">Essai marqué pour l'USAP · 5 points</div>
-</div>
-</div>
-<div class="event">
-<div class="event-minute">24'</div>
-<div class="event-body">
-<div class="event-name event-fail">TRANSFORMATION MANQUÉE — Paolo Garbisi</div>
-<div class="event-description">Tentative manquée · Aucun point ajouté</div>
-</div>
-</div>`;
+<div class="event"><div class="event-minute">23'</div><div class="event-body"><div class="event-name event-success">ESSAI — Sevu Reece</div><div class="event-description">Essai marqué pour l'USAP · 5 points</div></div></div>
+<div class="event"><div class="event-minute">24'</div><div class="event-body"><div class="event-name event-fail">TRANSFORMATION MANQUÉE — Paolo Garbisi</div><div class="event-description">Tentative manquée · Aucun point ajouté</div></div></div>`;
 }else{
-contenuEvenements=`
-<div class="empty">
-Les événements détaillés de ce match seront affichés ici lorsqu'ils seront disponibles dans les données de l'API.
-</div>`;
+contenuEvenements=`<div class="empty">Les événements détaillés de ce match seront affichés ici lorsqu'ils seront disponibles dans les données de l'API.</div>`;
 }
 
 document.getElementById("matchDetails").innerHTML=`
 <div class="details">
-<div class="details-header">
-<button class="back-button" onclick="fermerMatch()">← Retour aux matchs</button>
-<span class="tag">${match.round||""}</span>
-</div>
-<div class="details-teams">
-<div class="details-team">${match.home}</div>
-<div class="details-team">${match.away}</div>
-</div>
+<div class="details-header"><button class="back-button" onclick="fermerMatch()">← Retour aux matchs</button><span class="tag">${match.round||""}</span></div>
+<div class="details-teams"><div class="details-team">${match.home}</div><div class="details-team">${match.away}</div></div>
 <div class="details-score">${demonstration?"5 – 0":(match.hs??"VS")+" – "+(match.as??"")}</div>
 <div class="details-venue">${match.date}<br>📍 ${match.venue||"Lieu non communiqué"}</div>
 <div class="event-title">Événements du match</div>
@@ -395,8 +381,7 @@ document.getElementById("standings").hidden=view!=="standings";
 document.querySelectorAll(".viewtab").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
 
 const maintenant=Date.now();
-
-const list=data[comp]
+const list=[...data[comp]]
 .filter(m=>{
 if(filter==="all"){
 if(!m.dateTri)return false;
@@ -443,7 +428,6 @@ document.getElementById("standings").innerHTML=`
 document.getElementById("count").textContent="Classement non disponible pour cette compétition.";
 document.getElementById("standings").innerHTML='<div class="empty">Le XV de France ne dispute pas un championnat à classement.</div>';
 }
-
 document.getElementById("sources").innerHTML=urls[comp].map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("");
 }
 
@@ -484,12 +468,10 @@ if(reponses.some(r=>!r.ok))throw new Error("API indisponible");
 
 const [top,pro,france]=await Promise.all(reponses.map(r=>r.json()));
 
-const convertir=m=>{
+const convertir=(m,competition)=>{
 const date=lireDateAPI(m);
 if(!date)return null;
-
 const terminee=m.home.score!=null&&m.away.score!=null;
-
 return{
 id:m.id,
 dateTri:date.getTime(),
@@ -500,37 +482,52 @@ hs:m.home.score,
 as:m.away.score,
 venue:m.venue?.name||"Lieu non communiqué",
 status:terminee?"results":"upcoming",
-round:m.round||m.competition?.name||""
+round:formaterJournee(m.round,competition)
 };
 };
 
-const uniques=matchs=>[...new Map(matchs.map(m=>[
-`${normaliserNom(m.home.name)}-${normaliserNom(m.away.name)}-${m.date}`,m
-])).values()];
+const uniques=matchs=>{
+const vus=new Map();
+matchs.forEach(m=>{
+const cle=`${nomClubCanonique(m.home.name)}-${nomClubCanonique(m.away.name)}-${m.date}`;
+if(!vus.has(cle))vus.set(cle,m);
+});
+return [...vus.values()];
+};
 
-data.top14=uniques(top.data||[]).map(convertir).filter(Boolean);
+data.top14=uniques(top.data||[])
+.map(m=>convertir(m,"top14"))
+.filter(Boolean);
 
-/* Les horaires confirmés manuellement remplacent les doublons de l'API. */
+/* On retire de l'API les rencontres déjà présentes dans le calendrier manuel.
+   La comparaison utilise les noms normalisés des deux clubs. */
 const matchsProAPI=uniques(pro.data||[])
-.map(convertir)
-.filter(Boolean)
-.filter(m=>!calendrierProD2.some(f=>
-normaliserNom(f.home)===normaliserNom(m.home)&&
-normaliserNom(f.away)===normaliserNom(m.away)
-));
+.filter(m=>{
+const domicile=nomClubCanonique(m.home.name);
+const exterieur=nomClubCanonique(m.away.name);
+return !calendrierProD2.some(f=>
+nomClubCanonique(f.home)===domicile&&
+nomClubCanonique(f.away)===exterieur
+);
+})
+.map(m=>convertir(m,"prod2"))
+.filter(Boolean);
 
+/* Les rencontres manuelles sont prioritaires : aucun doublon ajouté. */
 data.prod2=[...matchsProAPI,...calendrierProD2]
-.sort((a,b)=>a.dateTri-b.dateTri);
+.sort((a,b)=>(a.dateTri||0)-(b.dateTri||0));
 
-data.france=uniques(france.data||[]).filter(m=>
+data.france=uniques((france.data||[]).filter(m=>
 /france/i.test(m.home.name)||/france/i.test(m.away.name)
-).map(convertir).filter(Boolean);
+))
+.map(m=>convertir(m,"france"))
+.filter(Boolean);
 
 render();
 
 }catch(e){
 console.error("ERREUR API :",e);
-/* Les huit matchs Pro D2 saisis restent visibles même si l'API est indisponible. */
+/* Calendrier manuel conservé lorsque l'API est indisponible. */
 data.prod2=calendrierProD2;
 render();
 document.getElementById("count").textContent="Calendrier Pro D2 affiché · API : "+e.message;
