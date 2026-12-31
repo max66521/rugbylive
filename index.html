@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -635,13 +636,30 @@ data.top14=uniques(top.data||[])
 .map(m=>convertir(m,"top14"))
 .filter(Boolean);
 
+/* PRO D2 : on retire Stade Niçois et on conserve Nice-Dax du calendrier manuel */
 const matchsProAPI=uniques(pro.data||[])
 .filter(m=>{
-const domicile=nomClubCanonique(m.home.name);
-const exterieur=nomClubCanonique(m.away.name);
+const domicile=normaliserNom(m.home.name);
+const exterieur=normaliserNom(m.away.name);
+
+/* Suppression du match affiché sous le nom Stade Niçois */
+if(domicile.includes("stadenicois")||exterieur.includes("stadenicois")){
+return false;
+}
+
+const equipeDomicile=nomClubCanonique(m.home.name);
+const equipeExterieure=nomClubCanonique(m.away.name);
+
+/* Éviter les doublons avec le calendrier manuel, dans les deux sens */
 return !calendrierProD2.some(f=>
-nomClubCanonique(f.home)===domicile&&
-nomClubCanonique(f.away)===exterieur
+(
+nomClubCanonique(f.home)===equipeDomicile&&
+nomClubCanonique(f.away)===equipeExterieure
+)||
+(
+nomClubCanonique(f.home)===equipeExterieure&&
+nomClubCanonique(f.away)===equipeDomicile
+)
 );
 })
 .map(m=>convertir(m,"prod2"))
