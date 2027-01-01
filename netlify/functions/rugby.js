@@ -2,20 +2,43 @@
 exports.handler = async (event) => {
   const API_KEY = process.env.RUGBYAPI_KEY;
 
-  const headers = {
-    "Content-Type": "application/json",
-    "Access-Control-Allow-Origin": "*",
-    "Cache-Control": "public, max-age=300"
+  const reponse = (statusCode, data, cache = false, duree = 1800) => {
+    const headers = {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": cache
+        ? "public, max-age=60"
+        : "no-store"
+    };
+
+    if (cache && statusCode === 200) {
+      headers["Netlify-CDN-Cache-Control"] =
+        `public, durable, max-age=${duree}, stale-while-revalidate=300`;
+    }
+
+    return {
+      statusCode,
+      headers,
+      body: JSON.stringify(data)
+    };
   };
 
-  const reponse = (statusCode, data) => ({
-    statusCode,
-    headers,
-    body: JSON.stringify(data)
-  });
+  if (event.httpMethod === "OPTIONS") {
+    return {
+      statusCode: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      },
+      body: ""
+    };
+  }
 
   if (!API_KEY) {
-    return reponse(500, { error: "Clé API manquante" });
+    return reponse(500, {
+      error: "Clé API manquante"
+    });
   }
 
   const params = event.queryStringParameters || {};
@@ -57,7 +80,7 @@ exports.handler = async (event) => {
         });
       }
 
-      // Recherche des saisons de la compétition
+      // Recherche des saisons
       const saisons = await appelerAPI(
         `competitions/${competition}/seasons`
       );
@@ -74,7 +97,7 @@ exports.handler = async (event) => {
         });
       }
 
-      // On privilégie la saison actuelle
+      // Priorité à la saison actuelle
       const saison =
         liste.find(s => s.current === true) || liste[0];
 
@@ -90,7 +113,7 @@ exports.handler = async (event) => {
         });
       }
 
-      // Récupération du classement de cette saison
+      // Récupération du classement
       const classement = await appelerAPI(
         `seasons/${saisonId}/standings`
       );
@@ -100,7 +123,7 @@ exports.handler = async (event) => {
         season: saison,
         data: classement.data || classement,
         updated_at: new Date().toISOString()
-      });
+      }, true, 21600);
     }
 
     // CALENDRIERS ET RÉSULTATS
@@ -138,7 +161,7 @@ exports.handler = async (event) => {
       `${endpoints[type]}${suffix}`
     );
 
-    return reponse(200, data);
+    return reponse(200, data, true, 1800);
 
   } catch (error) {
     console.error("Erreur RugbyAPI :", error);
