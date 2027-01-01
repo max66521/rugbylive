@@ -72,7 +72,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 .back-button{background:#1b3049;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700}
 .details-score{text-align:center;font-size:42px;font-weight:900;margin:15px 0 3px}
 .details-teams{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;margin:20px 0}
-.details-team{font-size:17px;font-weight:850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.details-team .details-crest{width:76px;height:76px;object-fit:contain;display:block}.details-team .details-team-name{display:block;text-align:center}
+.details-team{font-size:17px;font-weight:850}
 .details-venue{text-align:center;color:var(--muted);font-size:13px}
 .event-title{font-size:18px;font-weight:850;margin:25px 0 12px}
 .event{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#0d1b2c;border:1px solid var(--line);border-radius:11px;margin-bottom:9px}
@@ -237,8 +237,8 @@ const logos={
 "Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
 "Stade Aurillacois":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
 "Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
-"AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
-"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
+"AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
 "Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
 "Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
@@ -295,20 +295,6 @@ if(/narbonne|narbonnais/.test(n))return "narbonne";
 if(/montauban/.test(n))return "montauban";
 if(/provence/.test(n))return "provence";
 if(/valence.*romans|romans.*valence/.test(n))return "valenceromans";
-if(/toulouse/.test(n))return "stadetoulousain";
-if(/clermont/.test(n))return "asmclermont";
-if(/perpignan|usap/.test(n))return "usaperpignan";
-if(/bayonne/.test(n))return "avironbayonnais";
-if(/castres/.test(n))return "castresolympique";
-if(/lyon|lou/.test(n))return "lourugby";
-if(/montpellier/.test(n))return "montpellierheraultrugby";
-if(/racing/.test(n))return "racing92";
-if(/toulon/.test(n))return "rctoulon";
-if(/vannes/.test(n))return "rcvannes";
-if(/pau|sectionpaloise/.test(n))return "sectionpaloise";
-if(/stadefrancais|paris/.test(n))return "stadefrancais";
-if(/rochelais|larochelle/.test(n))return "staderochelais";
-if(/bordeaux|begles|ubb/.test(n))return "unionbordeauxbegles";
 return n;
 }
 
@@ -319,15 +305,9 @@ return acc;
 
 function logoEquipe(nom){
 const recherche=normaliserNom(nom);
-if(!recherche)return "";
 if(logosNormalises[recherche])return logosNormalises[recherche];
 const canonique=nomClubCanonique(nom);
-if(logosNormalises[canonique])return logosNormalises[canonique];
-/* Certains noms API ajoutent Rugby, Club, ou une appellation longue. */
-const correspondances=Object.entries(logosNormalises)
-.filter(([cle])=>cle.length>=5&&(recherche.includes(cle)||cle.includes(recherche)))
-.sort((a,b)=>b[0].length-a[0].length);
-return correspondances.length?correspondances[0][1]:"";
+return logosNormalises[canonique]||"";
 }
 
 function formaterJournee(valeur,competition){
@@ -502,8 +482,8 @@ contenuEvenements=`<div class="empty">Les événements détaillés de ce match s
 document.getElementById("matchDetails").innerHTML=`
 <div class="details">
 <div class="details-header"><button class="back-button" onclick="fermerMatch()">← Retour aux matchs</button><span class="tag">${match.round||""}</span></div>
-<div class="details-teams"><div class="details-team">${logoEquipe(match.home)?`<img class="details-crest" src="${logoEquipe(match.home)}" alt="Logo ${match.home}" onerror="this.style.display='none'">`:""}<span class="details-team-name">${match.home}</span></div><div class="details-team">${logoEquipe(match.away)?`<img class="details-crest" src="${logoEquipe(match.away)}" alt="Logo ${match.away}" onerror="this.style.display='none'">`:""}<span class="details-team-name">${match.away}</span></div></div>
-<div class="details-score">${demonstration?"5 – 0":(match.status==="upcoming"?"VS":(match.hs??"VS")+" – "+(match.as??""))}</div>
+<div class="details-teams"><div class="details-team">${match.home}</div><div class="details-team">${match.away}</div></div>
+<div class="details-score">${demonstration?"5 – 0":(match.hs??"VS")+" – "+(match.as??"")}</div>
 <div class="details-venue">${match.date}<br>📍 ${match.venue||"Lieu non communiqué"}</div>
 <div class="event-title">Événements du match</div>
 ${contenuEvenements}
@@ -628,6 +608,13 @@ const convertir=(m,competition)=>{
 const date=lireDateAPI(m);
 if(!date)return null;
 const terminee=m.home.score!=null&&m.away.score!=null;
+
+/* Correction ciblée : Bayonne reçoit toujours à Jean-Dauger */
+const nomDomicile=normaliserNom(m.home.name);
+const stade=nomDomicile.includes("bayonne")
+?"Stade Jean-Dauger"
+:(m.venue?.name||"Lieu non communiqué");
+
 return{
 id:m.id,
 dateTri:date.getTime(),
@@ -636,7 +623,7 @@ home:m.home.name,
 away:m.away.name,
 hs:m.home.score,
 as:m.away.score,
-venue:m.venue?.name||"Lieu non communiqué",
+venue:stade,
 status:terminee?"results":"upcoming",
 round:formaterJournee(m.round,competition)
 };
@@ -655,9 +642,37 @@ data.top14=uniques(top.data||[])
 .map(m=>convertir(m,"top14"))
 .filter(Boolean);
 
-/* PRO D2 : conserver exactement les huit rencontres validées de la J16.
-   L'API renvoie actuellement des doublons et des rencontres supplémentaires. */
-data.prod2=calendrierProD2.map(m=>({...m}));
+/* PRO D2 : on retire Stade Niçois et on conserve Nice-Dax du calendrier manuel */
+const matchsProAPI=uniques(pro.data||[])
+.filter(m=>{
+const domicile=normaliserNom(m.home.name);
+const exterieur=normaliserNom(m.away.name);
+
+/* Suppression du match affiché sous le nom Stade Niçois */
+if(domicile.includes("stadenicois")||exterieur.includes("stadenicois")){
+return false;
+}
+
+const equipeDomicile=nomClubCanonique(m.home.name);
+const equipeExterieure=nomClubCanonique(m.away.name);
+
+/* Éviter les doublons avec le calendrier manuel, dans les deux sens */
+return !calendrierProD2.some(f=>
+(
+nomClubCanonique(f.home)===equipeDomicile&&
+nomClubCanonique(f.away)===equipeExterieure
+)||
+(
+nomClubCanonique(f.home)===equipeExterieure&&
+nomClubCanonique(f.away)===equipeDomicile
+)
+);
+})
+.map(m=>convertir(m,"prod2"))
+.filter(Boolean);
+
+data.prod2=[...matchsProAPI,...calendrierProD2]
+.sort((a,b)=>(a.dateTri||0)-(b.dateTri||0));
 
 data.france=uniques((france.data||[]).filter(m=>
 /france/i.test(m.home.name)||/france/i.test(m.away.name)
