@@ -72,9 +72,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 .back-button{background:#1b3049;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700}
 .details-score{text-align:center;font-size:42px;font-weight:900;margin:15px 0 3px}
 .details-teams{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;margin:20px 0}
-.details-team{font-size:17px;font-weight:850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.details-team .details-crest{width:76px;height:76px;object-fit:contain;display:block}
-.details-team .details-team-name{display:block;text-align:center}
+.details-team{font-size:17px;font-weight:850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.details-team .details-crest{width:76px;height:76px;object-fit:contain;display:block}.details-team .details-team-name{display:block;text-align:center}
 .details-venue{text-align:center;color:var(--muted);font-size:13px}
 .event-title{font-size:18px;font-weight:850;margin:25px 0 12px}
 .event{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#0d1b2c;border:1px solid var(--line);border-radius:11px;margin-bottom:9px}
@@ -146,188 +144,332 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 
 <script>
 const data={
-top14:[],
+top14:[
+{date:"Dim. 27 décembre · 14h00",home:"Section Paloise",away:"ASM Clermont",hs:null,as:null,venue:"Stade du Hameau",status:"upcoming",round:"J13"},
+{date:"Dim. 27 décembre · 16h00",home:"USA Perpignan",away:"LOU Rugby",hs:null,as:null,venue:"Stade Aimé-Giral",status:"upcoming",round:"J13"},
+{date:"Dim. 27 décembre · 16h00",home:"RC Vannes",away:"Stade Rochelais",hs:null,as:null,venue:"Stade de la Rabine",status:"upcoming",round:"J13"},
+{date:"Sam. 19 décembre",home:"LOU Rugby",away:"RC Toulon",hs:28,as:15,venue:"Matmut Stadium",status:"results",round:"J12"},
+{date:"Sam. 19 décembre",home:"Stade Français",away:"Stade Toulousain",hs:32,as:28,venue:"Stade Jean-Bouin",status:"results",round:"J12"},
+{date:"Sam. 5 décembre",home:"Stade Toulousain",away:"Racing 92",hs:29,as:12,venue:"Stade Ernest-Wallon",status:"results",round:"J11"}
+],
 prod2:[],
-france:[]
+france:[
+{date:"Sam. 6 février 2027 · 17h40",home:"France",away:"Pays de Galles",hs:null,as:null,venue:"Stade de France · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
+{date:"Dim. 14 février 2027 · 16h10",home:"Angleterre",away:"France",hs:null,as:null,venue:"Twickenham · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
+{date:"Dim. 21 février 2027 · 16h10",home:"France",away:"Écosse",hs:null,as:null,venue:"Stade de France · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
+{date:"Sam. 6 mars 2027 · 15h10",home:"Italie",away:"France",hs:null,as:null,venue:"Stadio Olimpico · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"},
+{date:"Sam. 13 mars 2027 · 21h10",home:"Irlande",away:"France",hs:null,as:null,venue:"Aviva Stadium · Six Nations",status:"upcoming",round:"Tournoi des 6 Nations"}
+]};
+
+/* Calendrier Pro D2 : les huit matchs de la J16 */
+const calendrierProD2=[
+{id:"prod2-60986",dateTri:new Date(2027,0,7,21,0).getTime(),date:"Jeudi 7 janvier 2027 · 21h00",home:"Soyaux-Angoulême",away:"Oyonnax",venue:"Stade Chanzy",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60988",dateTri:new Date(2027,0,8,19,0).getTime(),date:"Vendredi 8 janvier 2027 · 19h00",home:"Colomiers",away:"Brive",venue:"Stade Michel-Bendichou",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60984",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Agen",away:"Nevers",venue:"Stade Armandie",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60989",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Grenoble",away:"Béziers",venue:"Stade des Alpes",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60990",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Narbonne",away:"Montauban",venue:"Parc des Sports et de l'Amitié",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60991",dateTri:new Date(2027,0,8,19,30).getTime(),date:"Vendredi 8 janvier 2027 · 19h30",home:"Nice",away:"Dax",venue:"Stade Marcel-Volot",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60985",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Provence Rugby",away:"Valence Romans",venue:"Stade Maurice-David",round:"J16",status:"upcoming",hs:null,as:null},
+{id:"prod2-60987",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Biarritz",away:"Aurillac",venue:"Parc des Sports d'Aguiléra",round:"J16",status:"upcoming",hs:null,as:null}
+];
+data.prod2=calendrierProD2;
+
+/* Classements de secours : utilisés si l'API ne répond pas */
+let tables={
+top14:[
+["Section Paloise",42,12,9,0,3,6,151],["Stade Toulousain",38,12,8,0,4,6,68],["LOU Rugby",36,12,8,0,4,4,44],["Montpellier HR",33,12,7,0,5,5,91],["Union Bordeaux-Bègles",32,12,7,0,5,4,59],["RC Toulon",31,12,6,0,6,7,17],["Aviron Bayonnais",30,12,6,0,6,6,17],["ASM Clermont",28,12,6,0,6,4,-2],["Stade Rochelais",26,12,6,0,6,2,-34],["Stade Français Paris",25,12,5,1,6,3,-52],["Racing 92",23,12,5,0,7,3,-66],["Castres Olympique",19,12,4,0,8,3,-98],["USA Perpignan",16,12,3,0,9,4,-129],["RC Vannes",16,12,3,1,8,2,-66]
+],
+prod2:[
+["Oyonnax Rugby",62,15,13,0,2,10,297],["Provence Rugby",55,15,12,1,2,5,150],["FC Grenoble Rugby",44,15,10,0,5,4,31],["Valence Romans",42,15,8,0,7,10,162],["CA Brive",41,15,9,0,6,5,103],["Stade Aurillacois",41,15,8,0,7,9,86],["Soyaux-Angoulême",39,15,8,1,6,5,83],["SU Agen",39,15,8,0,7,7,19],["Biarritz Olympique",37,15,8,1,6,3,-50],["US Montauban",37,15,9,0,6,1,-110],["US Dax",34,15,7,1,7,4,-101],["Colomiers Rugby",29,15,5,0,10,9,14],["Nissa Rugby",29,15,6,0,9,5,-58],["RC Narbonnais",16,15,3,0,12,4,-210],["USON Nevers",15,15,2,0,13,7,-144],["AS Béziers Hérault",11,15,2,0,13,3,-272]
+]};
+
+const urls={
+top14:[["Calendrier officiel TOP 14","https://top14.lnr.fr/calendrier-et-resultats"],["Classement TOP 14","https://top14.lnr.fr/classement"]],
+prod2:[["Calendrier officiel PRO D2","https://prod2.lnr.fr/calendrier-et-resultats"],["Site officiel LNR","https://www.lnr.fr/"]],
+france:[["Programme officiel FFR","https://presse.ffr.fr/categories/equipes-de-france/saison-26-27-programme-des-equipes-de-france-a-xv"],["Billetterie XV de France","https://billetterie.ffr.fr/fr/XV-masculin"]]
 };
 
-/* Logos des équipes */
+let comp="top14",filter="all",view="matches";
+const DUREE_CACHE_CLASSEMENT=6*60*60*1000;
+const CACHE_PREFIXE="rugbyLiveClassement_";
+const datesClassement={top14:null,prod2:null};
+const chargementsClassement={top14:false,prod2:false};
+
 const logos={
-"Section Paloise":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3b/Section_Paloise_logo.svg/240px-Section_Paloise_logo.svg.png",
-"ASM Clermont":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3d/ASM_Clermont_Auvergne_logo.svg/240px-ASM_Clermont_Auvergne_logo.svg.png",
-"USA Perpignan":"https://upload.wikimedia.org/wikipedia/fr/thumb/7/7a/Logo_USAP_2017.svg/240px-Logo_USAP_2017.svg.png",
-"LOU Rugby":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3a/Logo_Lyon_OU.svg/240px-Logo_Lyon_OU.svg.png",
-"RC Vannes":"https://upload.wikimedia.org/wikipedia/fr/thumb/2/2c/Rugby_Club_Vannes_logo.svg/240px-Rugby_Club_Vannes_logo.svg.png",
-"Stade Rochelais":"https://upload.wikimedia.org/wikipedia/fr/thumb/1/1b/Stade_rochelais_logo.svg/240px-Stade_rochelais_logo.svg.png",
+"Toulouse":"https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
+"Stade Toulousain":"https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_Stade_cerne_noir.png",
+"ASM Clermont Auvergne":"https://thumb.wikimedia.org/wikipedia/fr/thumb/a/a8/Logo_ASM_Clermont_Auvergne_2019.svg/960px-Logo_ASM_Clermont_Auvergne_2019.svg.png",
+"Clermont":"https://thumb.wikimedia.org/wikipedia/fr/thumb/a/a8/Logo_ASM_Clermont_Auvergne_2019.svg/960px-Logo_ASM_Clermont_Auvergne_2019.svg.png",
+"ASM Clermont":"https://thumb.wikimedia.org/wikipedia/fr/thumb/a/a8/Logo_ASM_Clermont_Auvergne_2019.svg/960px-Logo_ASM_Clermont_Auvergne_2019.svg.png",
+"USA Perpignan":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/USA_Perpignan_%28logo%29.svg/1280px-USA_Perpignan_%28logo%29.svg.png",
+"Perpignan":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/USA_Perpignan_%28logo%29.svg/1280px-USA_Perpignan_%28logo%29.svg.png",
+"Aviron Bayonnais":"https://avironbayonnais.blob.core.windows.net/match-picture/bayonne.png",
+"Bayonne":"https://avironbayonnais.blob.core.windows.net/match-picture/bayonne.png",
+"Castres Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4f/Logo_Castres_Olympique_2026.svg/1280px-Logo_Castres_Olympique_2026.svg.png",
+"Castres":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4f/Logo_Castres_Olympique_2026.svg/1280px-Logo_Castres_Olympique_2026.svg.png",
+"LOU Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/2/25/Lyon_olympique_universitaire.svg/1280px-Lyon_olympique_universitaire.svg.png",
+"Lyon":"https://thumb.wikimedia.org/wikipedia/fr/thumb/2/25/Lyon_olympique_universitaire.svg/1280px-Lyon_olympique_universitaire.svg.png",
+"Montpellier Hérault Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
+"Montpellier HR":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
+"Montpellier":"https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d9/Logo_Montpellier_H%C3%A9rault_rugby_2013.svg/langfr-250px-Logo_Montpellier_H%C3%A9rault_rugby_2013.svg.png",
+"Racing 92":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c7/Logo_Racing_92_2015.svg/3840px-Logo_Racing_92_2015.svg.png",
+"Racing":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c7/Logo_Racing_92_2015.svg/3840px-Logo_Racing_92_2015.svg.png",
 "RC Toulon":"https://rctoulon.com/wp-content/uploads/2025/02/RCT_LOGO-1.png",
-"Stade Toulousain":"https://upload.wikimedia.org/wikipedia/fr/thumb/1/1d/Logo_Stade_cerne_noir.png/240px-Logo_Stade_cerne_noir.png",
-"Racing 92":"https://upload.wikimedia.org/wikipedia/fr/thumb/1/1e/Racing_92_logo.svg/240px-Racing_92_logo.svg.png",
-"Stade Français":"https://upload.wikimedia.org/wikipedia/fr/thumb/8/8b/Stade_francais_logo.svg/240px-Stade_francais_logo.svg.png",
-"Montpellier Hérault Rugby":"https://upload.wikimedia.org/wikipedia/fr/thumb/2/2a/Montpellier_H%C3%A9rault_Rugby_logo.svg/240px-Montpellier_H%C3%A9rault_Rugby_logo.svg.png",
-"Bayonne":"https://upload.wikimedia.org/wikipedia/fr/thumb/8/8c/Aviron_Bayonnais_logo.svg/240px-Aviron_Bayonnais_logo.svg.png",
-"Castres Olympique":"https://upload.wikimedia.org/wikipedia/fr/thumb/8/87/Castres_Olympique_logo.svg/240px-Castres_Olympique_logo.svg.png",
-"US Montauban":"https://upload.wikimedia.org/wikipedia/fr/thumb/4/4e/US_Montauban_logo.svg/240px-US_Montauban_logo.svg.png",
-"Stade Niçois":"https://upload.wikimedia.org/wikipedia/fr/thumb/6/65/Stade_Ni%C3%A7ois_logo.svg/240px-Stade_Ni%C3%A7ois_logo.svg.png",
-"Nice":"https://upload.wikimedia.org/wikipedia/fr/thumb/6/65/Stade_Ni%C3%A7ois_logo.svg/240px-Stade_Ni%C3%A7ois_logo.svg.png",
-"US Dax":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3a/US_Dax_logo.svg/240px-US_Dax_logo.svg.png",
-"Biarritz Olympique":"https://upload.wikimedia.org/wikipedia/fr/thumb/4/4e/Biarritz_Olympique_logo.svg/240px-Biarritz_Olympique_logo.svg.png",
-"Stade Aurillacois":"https://upload.wikimedia.org/wikipedia/fr/thumb/a/a8/Stade_Aurillacois_logo.svg/240px-Stade_Aurillacois_logo.svg.png",
-"Colomiers Rugby":"https://upload.wikimedia.org/wikipedia/fr/thumb/1/1e/Colomiers_Rugby_logo.svg/240px-Colomiers_Rugby_logo.svg.png",
-"CA Brive":"https://upload.wikimedia.org/wikipedia/fr/thumb/1/1b/CA_Brive_logo.svg/240px-CA_Brive_logo.svg.png",
-"FC Grenoble":"https://upload.wikimedia.org/wikipedia/fr/thumb/5/5a/FC_Grenoble_Rugby_logo.svg/240px-FC_Grenoble_Rugby_logo.svg.png",
-"AS Béziers Hérault":"https://upload.wikimedia.org/wikipedia/fr/thumb/2/2e/AS_B%C3%A9ziers_H%C3%A9rault_logo.svg/240px-AS_B%C3%A9ziers_H%C3%A9rault_logo.svg.png",
-"SU Agen":"https://upload.wikimedia.org/wikipedia/fr/thumb/8/87/SU_Agen_logo.svg/240px-SU_Agen_logo.svg.png",
-"USON Nevers":"https://upload.wikimedia.org/wikipedia/fr/thumb/1/1c/USON_Nevers_Rugby_logo.svg/240px-USON_Nevers_Rugby_logo.svg.png",
-"Valence Romans":"https://upload.wikimedia.org/wikipedia/fr/thumb/8/84/Valence_Romans_Dr%C3%B4me_Rugby_logo.svg/240px-Valence_Romans_Dr%C3%B4me_Rugby_logo.svg.png",
-"Soyaux Angoulême":"https://upload.wikimedia.org/wikipedia/fr/thumb/5/5a/Soyaux_Angoul%C3%AAme_XV_logo.svg/240px-Soyaux_Angoul%C3%AAme_XV_logo.svg.png",
-"Provence Rugby":"https://upload.wikimedia.org/wikipedia/fr/thumb/9/92/Provence_Rugby_logo.svg/240px-Provence_Rugby_logo.svg.png",
-"France":"https://upload.wikimedia.org/wikipedia/fr/thumb/3/3e/Logo_FFR_2019.svg/240px-Logo_FFR_2019.svg.png",
-"Pays de Galles":"https://upload.wikimedia.org/wikipedia/fr/thumb/a/a9/Welsh_Rugby_Union_logo.svg/240px-Welsh_Rugby_Union_logo.svg.png",
-"Angleterre":"https://upload.wikimedia.org/wikipedia/fr/thumb/4/42/England_Rugby_logo.svg/240px-England_Rugby_logo.svg.png",
-"Irlande":"https://upload.wikimedia.org/wikipedia/fr/thumb/7/7b/Irish_Rugby_Football_Union_logo.svg/240px-Irish_Rugby_Football_Union_logo.svg.png",
-"Écosse":"https://upload.wikimedia.org/wikipedia/fr/thumb/6/6e/Scottish_Rugby_Union_logo.svg/240px-Scottish_Rugby_Union_logo.svg.png",
-"Italie":"https://upload.wikimedia.org/wikipedia/fr/thumb/9/9c/Federazione_Italiana_Rugby_logo.svg/240px-Federazione_Italiana_Rugby_logo.svg.png"
+"RC Toulonnais":"https://rctoulon.com/wp-content/uploads/2025/02/RCT_LOGO-1.png",
+"RC Toulonnais Rugby":"https://rctoulon.com/wp-content/uploads/2025/02/RCT_LOGO-1.png",
+"Toulon":"https://rctoulon.com/wp-content/uploads/2025/02/RCT_LOGO-1.png",
+"RC Vannes":"https://thumb.wikimedia.org/wikipedia/fr/thumb/7/74/Logo_RC_Vannes_-_2022.svg/250px-Logo_RC_Vannes_-_2022.svg.png",
+"Vannes":"https://thumb.wikimedia.org/wikipedia/fr/thumb/7/74/Logo_RC_Vannes_-_2022.svg/250px-Logo_RC_Vannes_-_2022.svg.png",
+"Section Paloise":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/54/Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg/1280px-Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg.png",
+"Pau":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/54/Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg/1280px-Logo_Section_paloise_B%C3%A9arn_Pyr%C3%A9n%C3%A9es_2021.svg.png",
+"Stade Français Paris":"https://upload.wikimedia.org/wikipedia/commons/6/63/Stade_Fran%C3%A7ais_Paris.png",
+"Stade Francais Paris":"https://upload.wikimedia.org/wikipedia/commons/6/63/Stade_Fran%C3%A7ais_Paris.png",
+"Stade Français":"https://upload.wikimedia.org/wikipedia/commons/6/63/Stade_Fran%C3%A7ais_Paris.png",
+"Paris":"https://upload.wikimedia.org/wikipedia/commons/6/63/Stade_Fran%C3%A7ais_Paris.png",
+"Stade Rochelais":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/44/Logo_Stade_rochelais_2016.svg/1920px-Logo_Stade_rochelais_2016.svg.png",
+"La Rochelle":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/44/Logo_Stade_rochelais_2016.svg/1920px-Logo_Stade_rochelais_2016.svg.png",
+"Union Bordeaux-Bègles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+"Bordeaux Bègles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+"Bordeaux Begles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+"Union Bordeaux Begles":"https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png",
+"SU Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
+"Sporting Union Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
+"Agen":"https://upload.wikimedia.org/wikipedia/fr/5/51/Logo_Sporting_Union_Agen_Lot-et-Garonne_2020.svg",
+"Stade Aurillacois":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
+"Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
+"AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg.png",
+"Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
+"Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
+"Biarritz":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
+"CA Brive":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/56/Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg/1280px-Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg.png",
+"Brive":"https://thumb.wikimedia.org/wikipedia/fr/thumb/5/56/Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg/1280px-Club_athl%C3%A9tique_Brive_Corr%C3%A8ze_Limousin_logo.svg.png",
+"Colomiers Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e9/Logo_Colomiers_Rugby_2008.svg/1280px-Logo_Colomiers_Rugby_2008.svg.png",
+"Colomiers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e9/Logo_Colomiers_Rugby_2008.svg/1280px-Logo_Colomiers_Rugby_2008.svg.png",
+"US Dax":"https://upload.wikimedia.org/wikipedia/fr/archive/7/7d/20211212183338%21Logo_US_Dax_Rugby_Landes_-_2018.svg",
+"Dax":"https://upload.wikimedia.org/wikipedia/fr/archive/7/7d/20211212183338%21Logo_US_Dax_Rugby_Landes_-_2018.svg",
+"FC Grenoble Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png",
+"FC Grenoble":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png",
+"Grenoble":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/46/Logo_FC_Grenoble_Rugby.svg/1280px-Logo_FC_Grenoble_Rugby.svg.png",
+"US Montauban":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/92/Logo_US_Montalbanaise_-_2017.svg/1280px-Logo_US_Montalbanaise_-_2017.svg.png",
+"Montauban":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/92/Logo_US_Montalbanaise_-_2017.svg/1280px-Logo_US_Montalbanaise_-_2017.svg.png",
+"RC Narbonnais":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
+"RC Narbonne":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
+"Narbonne":"https://www.rcnarbonnais.fr/wp-content/uploads/2024/08/logo-RCN.png",
+"USON Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
+"Nevers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4a/Logo_USON_Nevers_2016.svg/960px-Logo_USON_Nevers_2016.svg.png",
+"Nissa Rugby":"https://media.api.idalgo.idalgo-hosting.com/Sport/Rugby/Team/Logo/32x32/logo_177.png",
+"Nice":"https://media.api.idalgo.idalgo-hosting.com/Sport/Rugby/Team/Logo/32x32/logo_177.png",
+"Oyonnax Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
+"Oyonnax":"https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9d/Logo_Oyonnax_rugby_2018.svg/langfr-250px-Logo_Oyonnax_rugby_2018.svg.png",
+"Provence Rugby":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png",
+"Provence":"https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/Logo_Provence_Rugby_-_2021.svg/1920px-Logo_Provence_Rugby_-_2021.svg.png",
+"Soyaux-Angoulême XV":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png",
+"Soyaux-Angoulême":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png",
+"Angoulême":"https://thumb.wikimedia.org/wikipedia/fr/thumb/6/60/Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg/1280px-Logo_Soyaux_Angoul%C3%AAme_XV_Charente_-_2024.svg.png",
+"Valence Romans Drôme Rugby":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png",
+"Valence Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png",
+"Valence-Romans":"https://upload.wikimedia.org/wikipedia/commons/2/2e/Valence-RomansLogo.png"
 };
 
 function normaliserNom(nom){
-return String(nom||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+return String(nom||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 }
-
-function logoEquipe(nom){
-const cle=Object.keys(logos).find(k=>normaliserNom(k)===normaliserNom(nom));
-return cle?logos[cle]:"";
-}
-
-const calendrierProD2=[
-{date:"Sam. 3 janvier 2027",home:"Nice",away:"US Dax",hs:null,as:null,venue:"Stade des Arboras",status:"upcoming",round:"J15"},
-{date:"Sam. 3 janvier 2027",home:"Biarritz Olympique",away:"Aurillac",hs:null,as:null,venue:"Parc des Sports Aguiléra",status:"upcoming",round:"J15"},
-{date:"Sam. 3 janvier 2027",home:"Colomiers Rugby",away:"CA Brive",hs:null,as:null,venue:"Stade Michel-Bendichou",status:"upcoming",round:"J15"},
-{date:"Sam. 3 janvier 2027",home:"AS Béziers Hérault",away:"USON Nevers",hs:null,as:null,venue:"Stade Raoul-Barrière",status:"upcoming",round:"J15"}
-];
-
-const tables={top14:[],prod2:[]};
-const datesClassement={top14:null,prod2:null};
-const urls={
-top14:[["LNR","https://www.lnr.fr/"],["TOP 14","https://top14.lnr.fr/"]],
-prod2:[["LNR","https://www.lnr.fr/"],["PRO D2","https://prod2.lnr.fr/"]],
-france:[["FFR","https://www.ffr.fr/"],["XV de France","https://www.ffr.fr/equipes-de-france/rugby-a-xv/xv-de-france-masculin"]]
-};
-
-let comp="top14";
-let filter="all";
-let view="matches";
 
 function nomClubCanonique(nom){
 const n=normaliserNom(nom);
-if(n.includes("perpignan")||n==="usap")return"usap";
-if(n.includes("lyon")||n==="lou")return"lou";
-if(n.includes("clermont"))return"clermont";
-if(n.includes("paloise")||n==="pau")return"pau";
-if(n.includes("toulouse"))return"toulouse";
-if(n.includes("toulon"))return"toulon";
-if(n.includes("rochelle"))return"larochelle";
-if(n.includes("vannes"))return"vannes";
-if(n.includes("racing"))return"racing";
-if(n.includes("stadefrancais"))return"stadefrancais";
-if(n.includes("montpellier"))return"montpellier";
-if(n.includes("bayonne"))return"bayonne";
-if(n.includes("castres"))return"castres";
-if(n.includes("nice")||n.includes("stadenicois"))return"nice";
-if(n.includes("dax"))return"dax";
-if(n.includes("biarritz"))return"biarritz";
-if(n.includes("aurillac"))return"aurillac";
-if(n.includes("colomiers"))return"colomiers";
-if(n.includes("brive"))return"brive";
-if(n.includes("grenoble"))return"grenoble";
-if(n.includes("beziers"))return"beziers";
-if(n.includes("agen"))return"agen";
-if(n.includes("nevers"))return"nevers";
-if(n.includes("valence"))return"valenceromans";
-if(n.includes("soyaux")||n.includes("angouleme"))return"soyauxangouleme";
-if(n.includes("provence"))return"provence";
+if(/soyaux|angouleme/.test(n))return "soyauxangouleme";
+if(/oyonnax/.test(n))return "oyonnax";
+if(/grenoble|fcg/.test(n))return "grenoble";
+if(/beziers/.test(n))return "beziers";
+if(/colomiers/.test(n))return "colomiers";
+if(/brive/.test(n))return "brive";
+if(/biarritz/.test(n))return "biarritz";
+if(/aurillac/.test(n))return "aurillac";
+if(/nissa|nice/.test(n))return "nice";
+if(/dax/.test(n))return "dax";
+if(/agen/.test(n))return "agen";
+if(/nevers/.test(n))return "nevers";
+if(/narbonne|narbonnais/.test(n))return "narbonne";
+if(/montauban/.test(n))return "montauban";
+if(/provence/.test(n))return "provence";
+if(/valence.*romans|romans.*valence/.test(n))return "valenceromans";
+if(/toulouse/.test(n))return "stadetoulousain";
+if(/clermont/.test(n))return "asmclermont";
+if(/perpignan|usap/.test(n))return "usaperpignan";
+if(/bayonne/.test(n))return "avironbayonnais";
+if(/castres/.test(n))return "castresolympique";
+if(/lyon|lou/.test(n))return "lourugby";
+if(/montpellier/.test(n))return "montpellierheraultrugby";
+if(/racing/.test(n))return "racing92";
+if(/toulon/.test(n))return "rctoulon";
+if(/vannes/.test(n))return "rcvannes";
+if(/pau|sectionpaloise/.test(n))return "sectionpaloise";
+if(/stadefrancais|paris/.test(n))return "stadefrancais";
+if(/rochelais|larochelle/.test(n))return "staderochelais";
+if(/bordeaux|begles|ubb/.test(n))return "unionbordeauxbegles";
 return n;
 }
 
-function lireDateAPI(m){
-if(m.kickoff_utc){
-const d=new Date(m.kickoff_utc);
-return Number.isNaN(d.getTime())?null:d;
-}
-if(m.date){
-const d=new Date(m.date);
-return Number.isNaN(d.getTime())?null:d;
-}
-return null;
+const logosNormalises=Object.entries(logos).reduce((acc,[nom,url])=>{
+acc[normaliserNom(nom)]=url;
+return acc;
+},{});
+
+function logoEquipe(nom){
+const recherche=normaliserNom(nom);
+if(!recherche)return "";
+if(logosNormalises[recherche])return logosNormalises[recherche];
+const canonique=nomClubCanonique(nom);
+if(logosNormalises[canonique])return logosNormalises[canonique];
+/* Certains noms API ajoutent Rugby, Club, ou une appellation longue. */
+const correspondances=Object.entries(logosNormalises)
+.filter(([cle])=>cle.length>=5&&(recherche.includes(cle)||cle.includes(recherche)))
+.sort((a,b)=>b[0].length-a[0].length);
+return correspondances.length?correspondances[0][1]:"";
 }
 
-function afficherDateAPI(m,date){
-return date.toLocaleString("fr-FR",{
-weekday:"short",
-day:"numeric",
-month:"long",
-hour:"2-digit",
-minute:"2-digit",
-timeZone:"Europe/Paris"
-});
+function formaterJournee(valeur,competition){
+if(valeur===null||valeur===undefined||valeur==="")return "";
+const texte=String(valeur);
+const trouve=texte.match(/\d+/);
+if(trouve)return "J"+trouve[0];
+return "";
 }
 
-function formaterJournee(round,competition){
-if(round&&typeof round==="string")return round;
-if(round&&round.name)return round.name;
-return competition==="top14"?"TOP 14":competition==="prod2"?"PRO D2":"XV DE FRANCE";
+function lireDateAPI(match){
+const valeur=match.kickoff_utc||match.date;
+if(!valeur)return null;
+let date;
+if(typeof valeur==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(valeur)){
+const [annee,mois,jour]=valeur.split("-").map(Number);
+date=new Date(annee,mois-1,jour,12,0,0);
+}else{
+date=new Date(valeur);
+}
+return Number.isNaN(date.getTime())?null:date;
+}
+
+function afficherDateAPI(match,date){
+const options={weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Paris"};
+if(match.kickoff_utc){
+options.hour="2-digit";
+options.minute="2-digit";
+}
+return new Intl.DateTimeFormat("fr-FR",options).format(date);
+}
+
+/* Récupération des classements automatiques */
+function extraireTableauClassement(reponse){
+let resultat=reponse?.data??reponse?.standings??reponse?.table??reponse;
+if(resultat&& !Array.isArray(resultat)){
+resultat=resultat.standings??resultat.table??resultat.rows??resultat.data??resultat;
+}
+return Array.isArray(resultat)?resultat:[];
+}
+
+function valeurNombre(objet,noms,defaut=0){
+for(const nom of noms){
+const valeur=objet?.[nom];
+if(valeur!==undefined&&valeur!==null&&valeur!==""){
+const nombre=Number(valeur);
+if(Number.isFinite(nombre))return nombre;
+}
+}
+return defaut;
+}
+
+function convertirClassement(reponse){
+const lignes=extraireTableauClassement(reponse);
+return lignes.map((ligne,index)=>{
+const equipe=ligne.team??ligne.club??ligne.competitor??ligne.participant??{};
+const nom=typeof equipe==="string"?equipe:
+(equipe.name??equipe.common_name??equipe.short_name??ligne.team_name??ligne.name??"");
+if(!nom)return null;
+
+const joues=valeurNombre(ligne,["played","matches_played","p","games"]);
+const victoires=valeurNombre(ligne,["won","wins","w"]);
+const nuls=valeurNombre(ligne,["drawn","draws","d"]);
+const defaites=valeurNombre(ligne,["lost","losses","l"]);
+const pointsPour=valeurNombre(ligne,["points_for","points_scored","pf"]);
+const pointsContre=valeurNombre(ligne,["points_against","points_conceded","pa"]);
+const difference=valeurNombre(ligne,["difference","points_difference","diff","pd"],pointsPour-pointsContre);
+const bonus=valeurNombre(ligne,["bonus","bonus_points","bp"]);
+const points=valeurNombre(ligne,["total","points","league_points","pts"]);
+
+return{
+rang:valeurNombre(ligne,["position","rank","pos"],index+1),
+ligne:[nom,points,joues,victoires,nuls,defaites,bonus,difference]
+};
+}).filter(Boolean).sort((a,b)=>a.rang-b.rang).map(x=>x.ligne);
 }
 
 function afficherDateClassement(date){
-return "Classement actualisé le "+new Date(date).toLocaleString("fr-FR");
+if(!date)return "Date de mise à jour indisponible";
+return "Dernière mise à jour : "+new Intl.DateTimeFormat("fr-FR",{
+day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"
+}).format(new Date(date));
 }
-
-const chargementsClassement={top14:false,prod2:false};
 
 function lireCacheClassement(competition){
 try{
-const sauvegarde=localStorage.getItem("rugbylive_classement_"+competition);
-if(!sauvegarde)return;
-const cache=JSON.parse(sauvegarde);
-if(cache&&Array.isArray(cache.rows)){
+const contenu=localStorage.getItem(CACHE_PREFIXE+competition);
+if(!contenu)return false;
+const cache=JSON.parse(contenu);
+if(!cache||!Array.isArray(cache.rows)||!cache.savedAt)return false;
 tables[competition]=cache.rows;
-datesClassement[competition]=cache.updatedAt||null;
-}
+datesClassement[competition]=cache.updatedAt||cache.savedAt;
+return Date.now()-cache.savedAt<DUREE_CACHE_CLASSEMENT;
 }catch(e){
 console.warn("Cache classement illisible :",e);
+return false;
 }
 }
 
-async function chargerClassement(competition){
+async function chargerClassement(competition,forcer=false){
+if(!["top14","prod2"].includes(competition))return;
 if(chargementsClassement[competition])return;
+
+const cacheValide=lireCacheClassement(competition);
+if(cacheValide&&!forcer){
+if(comp===competition&&view==="standings")render();
+return;
+}
+
 chargementsClassement[competition]=true;
+if(comp===competition&&view==="standings"){
+document.getElementById("count").textContent="Actualisation du classement...";
+}
+
+const identifiants={top14:"cp_1ACRS3C",prod2:"cp_1KQ4HZ9"};
+
 try{
-const reponse=await fetch("/.netlify/functions/rugby?type=standings&competition="+(competition==="top14"?"cp_1ACRS3C":"cp_1KQ4HZ9"));
-if(!reponse.ok)throw new Error("Classement indisponible");
+const reponse=await fetch(
+"/.netlify/functions/rugby?type=standings&competition="+identifiants[competition],
+{cache:"no-store"}
+);
+if(!reponse.ok)throw new Error("Réponse serveur "+reponse.status);
+
 const resultat=await reponse.json();
-const lignes=resultat.data||resultat.standings||[];
-if(!Array.isArray(lignes)||!lignes.length)throw new Error("Aucun classement reçu");
-tables[competition]=lignes.map(e=>{
-const t=e.team||e;
-return[
-t.name||e.name||"Club",
-e.points??e.pts??0,
-e.played??e.played_matches??0,
-e.won??e.wins??0,
-e.drawn??e.draws??0,
-e.lost??e.losses??0,
-e.bonus??e.bonus_points??0,
-e.difference??e.points_difference??0
-];
-});
-datesClassement[competition]=Date.now();
+if(resultat.error)throw new Error(resultat.error);
+
+const lignes=convertirClassement(resultat);
+if(!lignes.length)throw new Error("Aucune ligne de classement reçue");
+
+tables[competition]=lignes;
+datesClassement[competition]=resultat.updated_at||new Date().toISOString();
+
 try{
-localStorage.setItem("rugbylive_classement_"+competition,JSON.stringify({
-rows:tables[competition],
+localStorage.setItem(CACHE_PREFIXE+competition,JSON.stringify({
+rows:lignes,
+savedAt:Date.now(),
 updatedAt:datesClassement[competition]
 }));
 }catch(e){
 console.warn("Impossible de sauvegarder le cache :",e);
 }
+
 }catch(e){
 console.error("Erreur classement "+competition+" :",e);
 if(!tables[competition]||!tables[competition].length){
@@ -360,16 +502,7 @@ contenuEvenements=`<div class="empty">Les événements détaillés de ce match s
 document.getElementById("matchDetails").innerHTML=`
 <div class="details">
 <div class="details-header"><button class="back-button" onclick="fermerMatch()">← Retour aux matchs</button><span class="tag">${match.round||""}</span></div>
-<div class="details-teams">
-<div class="details-team">
-${logoEquipe(match.home)?`<img class="details-crest" src="${logoEquipe(match.home)}" alt="Logo ${match.home}" onerror="this.style.display='none'">`:""}
-<span class="details-team-name">${match.home}</span>
-</div>
-<div class="details-team">
-${logoEquipe(match.away)?`<img class="details-crest" src="${logoEquipe(match.away)}" alt="Logo ${match.away}" onerror="this.style.display='none'">`:""}
-<span class="details-team-name">${match.away}</span>
-</div>
-</div>
+<div class="details-teams"><div class="details-team">${logoEquipe(match.home)?`<img class="details-crest" src="${logoEquipe(match.home)}" alt="Logo ${match.home}" onerror="this.style.display='none'">`:""}<span class="details-team-name">${match.home}</span></div><div class="details-team">${logoEquipe(match.away)?`<img class="details-crest" src="${logoEquipe(match.away)}" alt="Logo ${match.away}" onerror="this.style.display='none'">`:""}<span class="details-team-name">${match.away}</span></div></div>
 <div class="details-score">${demonstration?"5 – 0":(match.hs??"VS")+" – "+(match.as??"")}</div>
 <div class="details-venue">${match.date}<br>📍 ${match.venue||"Lieu non communiqué"}</div>
 <div class="event-title">Événements du match</div>
@@ -472,8 +605,10 @@ document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{
 weekday:"long",day:"numeric",month:"long",year:"numeric"
 }).format(new Date());
 
+/* Chargement des anciens classements en mémoire */
 lireCacheClassement("top14");
 lireCacheClassement("prod2");
+
 render();
 
 async function chargerMatchsAPI(){
@@ -520,32 +655,9 @@ data.top14=uniques(top.data||[])
 .map(m=>convertir(m,"top14"))
 .filter(Boolean);
 
-/* PRO D2 : on retire Stade Niçois et on conserve Nice-Dax du calendrier manuel */
-const matchsProAPI=uniques(pro.data||[])
-.filter(m=>{
-const domicile=normaliserNom(m.home.name);
-const exterieur=normaliserNom(m.away.name);
-if(domicile.includes("stadenicois")||exterieur.includes("stadenicois")){
-return false;
-}
-const equipeDomicile=nomClubCanonique(m.home.name);
-const equipeExterieure=nomClubCanonique(m.away.name);
-return !calendrierProD2.some(f=>
-(
-nomClubCanonique(f.home)===equipeDomicile&&
-nomClubCanonique(f.away)===equipeExterieure
-)||
-(
-nomClubCanonique(f.home)===equipeExterieure&&
-nomClubCanonique(f.away)===equipeDomicile
-)
-);
-})
-.map(m=>convertir(m,"prod2"))
-.filter(Boolean);
-
-data.prod2=[...matchsProAPI,...calendrierProD2]
-.sort((a,b)=>(a.dateTri||0)-(b.dateTri||0));
+/* PRO D2 : conserver exactement les huit rencontres validées de la J16.
+   L'API renvoie actuellement des doublons et des rencontres supplémentaires. */
+data.prod2=calendrierProD2.map(m=>({...m}));
 
 data.france=uniques((france.data||[]).filter(m=>
 /france/i.test(m.home.name)||/france/i.test(m.away.name)
@@ -563,6 +675,8 @@ document.getElementById("count").textContent="Calendrier Pro D2 affiché · API 
 }
 }
 
+/* Les calendriers se chargent comme avant.
+   Les classements se chargent automatiquement à l'ouverture de l'onglet Classement. */
 chargerMatchsAPI();
 </script>
 </body>
