@@ -72,7 +72,9 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 .back-button{background:#1b3049;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700}
 .details-score{text-align:center;font-size:42px;font-weight:900;margin:15px 0 3px}
 .details-teams{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;margin:20px 0}
-.details-team{font-size:17px;font-weight:850}
+.details-team{font-size:17px;font-weight:850;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+.details-crest{width:54px;height:54px}
+.details-crest img{width:100%;height:100%;object-fit:contain}
 .details-venue{text-align:center;color:var(--muted);font-size:13px}
 .event-title{font-size:18px;font-weight:850;margin:25px 0 12px}
 .event{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#0d1b2c;border:1px solid var(--line);border-radius:11px;margin-bottom:9px}
@@ -84,7 +86,16 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:22px max(20px,ca
 .event-fail{color:var(--red)}
 .demo-warning{background:#382b17;border:1px solid #80602b;color:#f5d69a;padding:11px 13px;border-radius:9px;font-size:12px;margin-top:18px}
 .standings-update{color:var(--muted);font-size:11px;margin:0 0 10px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.team{font-size:13px}.hero{align-items:start}.date{width:100%}header{padding:18px 20px}.details-score{font-size:34px}}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.team{font-size:13px}
+.hero{align-items:start}
+.date{width:100%}
+header{padding:18px 20px}
+.details-score{font-size:34px}
+.details-team{font-size:14px;gap:7px;flex-direction:column}
+.details-crest{width:46px;height:46px}
+}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -264,7 +275,7 @@ const logos={
 "Stade Aurillacois":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
 "Aurillac":"https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg/500px-Logo_Stade_aurillacois_Cantal_Auvergne_2018.svg.png",
 "AS Béziers Hérault":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_H%C3%A9rault_2024.svg/langfr-250px-Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg.png",
-"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_B%C3%A9ziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_Béziers_Hérault_2024.svg.png",
+"AS Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_Béziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_Béziers_Hérault_2024.svg.png",
 "Béziers":"https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bd/Logo_Association_sportive_de_Béziers_Hérault_2024.svg/langfr-250px-Logo_Association_sportive_de_Béziers_Hérault_2024.svg.png",
 "Biarritz Olympique":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
 "Biarritz Olympique Pays Basque":"https://thumb.wikimedia.org/wikipedia/fr/thumb/0/05/Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg/1280px-Logo_Biarritz_Olympique_Pays_Basque_-_2016.svg.png",
@@ -339,6 +350,14 @@ const recherche=normaliserNom(nom);
 if(logosNormalises[recherche])return logosNormalises[recherche];
 const canonique=nomClubCanonique(nom);
 return logosNormalises[canonique]||"";
+}
+
+/* Affichage du logo et du nom dans la fiche d'un match */
+function afficherEquipeDetail(nom){
+const url=logoEquipe(nom);
+return `
+${url?`<span class="crest details-crest"><img src="${url}" alt="${nom}" onerror="this.style.display='none'"></span>`:""}
+<span>${nom}</span>`;
 }
 
 function formaterJournee(valeur,competition){
@@ -510,11 +529,21 @@ contenuEvenements=`
 contenuEvenements=`<div class="empty">Les événements détaillés de ce match seront affichés ici lorsqu'ils seront disponibles dans les données de l'API.</div>`;
 }
 
+/* Un match sans deux scores affiche VS, sans tiret supplémentaire. */
+const scoreAffiche=demonstration
+?"5 – 0"
+:(match.hs!==null&&match.hs!==undefined&&match.as!==null&&match.as!==undefined
+?match.hs+" – "+match.as
+:"VS");
+
 document.getElementById("matchDetails").innerHTML=`
 <div class="details">
 <div class="details-header"><button class="back-button" onclick="fermerMatch()">← Retour aux matchs</button><span class="tag">${match.round||""}</span></div>
-<div class="details-teams"><div class="details-team">${match.home}</div><div class="details-team">${match.away}</div></div>
-<div class="details-score">${demonstration?"5 – 0":(match.hs??"VS")+" – "+(match.as??"")}</div>
+<div class="details-teams">
+<div class="details-team">${afficherEquipeDetail(match.home)}</div>
+<div class="details-team">${afficherEquipeDetail(match.away)}</div>
+</div>
+<div class="details-score">${scoreAffiche}</div>
 <div class="details-venue">${match.date}<br>📍 ${match.venue||"Lieu non communiqué"}</div>
 <div class="event-title">Événements du match</div>
 ${contenuEvenements}
