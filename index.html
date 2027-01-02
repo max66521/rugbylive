@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -173,6 +174,32 @@ const calendrierProD2=[
 {id:"prod2-60987",dateTri:new Date(2027,0,8,21,0).getTime(),date:"Vendredi 8 janvier 2027 · 21h00",home:"Biarritz",away:"Aurillac",venue:"Parc des Sports d'Aguiléra",round:"J16",status:"upcoming",hs:null,as:null}
 ];
 data.prod2=calendrierProD2;
+
+/* Calendrier de secours TOP 14 : les 7 rencontres de la J14 */
+const calendrierTop14J14=[
+{id:"top14-j14-rochelle-pau",dateTri:new Date(2027,0,2,14,30).getTime(),date:"Samedi 2 janvier 2027 · 14h30",home:"Stade Rochelais",away:"Section Paloise",venue:"Stade Marcel-Deflandre",round:"J14",status:"upcoming",hs:null,as:null},
+{id:"top14-j14-ubb-usap",dateTri:new Date(2027,0,2,16,35).getTime(),date:"Samedi 2 janvier 2027 · 16h35",home:"Union Bordeaux-Bègles",away:"USA Perpignan",venue:"Stade Chaban-Delmas",round:"J14",status:"upcoming",hs:null,as:null},
+{id:"top14-j14-clermont-vannes",dateTri:new Date(2027,0,2,16,35).getTime(),date:"Samedi 2 janvier 2027 · 16h35",home:"ASM Clermont",away:"RC Vannes",venue:"Stade Marcel-Michelin",round:"J14",status:"upcoming",hs:null,as:null},
+{id:"top14-j14-lou-racing",dateTri:new Date(2027,0,2,16,35).getTime(),date:"Samedi 2 janvier 2027 · 16h35",home:"LOU Rugby",away:"Racing 92",venue:"Matmut Stadium de Gerland",round:"J14",status:"upcoming",hs:null,as:null},
+{id:"top14-j14-stadefrancais-castres",dateTri:new Date(2027,0,2,16,35).getTime(),date:"Samedi 2 janvier 2027 · 16h35",home:"Stade Français Paris",away:"Castres Olympique",venue:"Stade Jean-Bouin",round:"J14",status:"upcoming",hs:null,as:null},
+{id:"top14-j14-bayonne-toulouse",dateTri:new Date(2027,0,2,21,0).getTime(),date:"Samedi 2 janvier 2027 · 21h00",home:"Aviron Bayonnais",away:"Stade Toulousain",venue:"Stade Jean-Dauger",round:"J14",status:"upcoming",hs:null,as:null},
+{id:"top14-j14-toulon-montpellier",dateTri:new Date(2027,0,3,21,5).getTime(),date:"Dimanche 3 janvier 2027 · 21h05",home:"RC Toulon",away:"Montpellier Hérault Rugby",venue:"Stade Mayol",round:"J14",status:"upcoming",hs:null,as:null}
+];
+
+function cleMatchCalendrier(match){
+const date=new Date(match.dateTri);
+const jour=date.getFullYear()+"-"+(date.getMonth()+1)+"-"+date.getDate();
+return nomClubCanonique(match.home)+"-"+nomClubCanonique(match.away)+"-"+jour;
+}
+
+function fusionnerCalendriers(matchsAPI,matchsSecours){
+const resultat=new Map();
+[...matchsAPI,...matchsSecours].forEach(match=>{
+const cle=cleMatchCalendrier(match);
+if(!resultat.has(cle))resultat.set(cle,match);
+});
+return [...resultat.values()].sort((a,b)=>(a.dateTri||0)-(b.dateTri||0));
+}
 
 /* Classements de secours : utilisés si l'API ne répond pas */
 let tables={
@@ -638,9 +665,12 @@ if(!vus.has(cle))vus.set(cle,m);
 return [...vus.values()];
 };
 
-data.top14=uniques(top.data||[])
+/* On garde les matchs de l'API et on complète ceux qui manquent avec la J14. */
+const matchsTopAPI=uniques(top.data||[])
 .map(m=>convertir(m,"top14"))
 .filter(Boolean);
+
+data.top14=fusionnerCalendriers(matchsTopAPI,calendrierTop14J14);
 
 /* PRO D2 : on retire Stade Niçois et on conserve Nice-Dax du calendrier manuel */
 const matchsProAPI=uniques(pro.data||[])
