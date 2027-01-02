@@ -321,7 +321,6 @@ if(/narbonne|narbonnais/.test(n))return "narbonne";
 if(/montauban/.test(n))return "montauban";
 if(/provence/.test(n))return "provence";
 if(/valence.*romans|romans.*valence/.test(n))return "valenceromans";
-/* TOP 14 : regrouper les variantes de noms renvoyées par l'API */
 if(/clermont/.test(n))return "clermont";
 if(n==="lyon"||/lourugby/.test(n))return "lyon";
 if(/toulon/.test(n))return "toulon";
@@ -543,7 +542,14 @@ if(filter==="all"){
 if(!m.dateTri)return false;
 return new Date(m.dateTri).toDateString()===new Date().toDateString();
 }
-if(filter==="upcoming")return m.dateTri&&m.dateTri>maintenant;
+
+if(filter==="upcoming"){
+const debutDemain=new Date();
+debutDemain.setHours(0,0,0,0);
+debutDemain.setDate(debutDemain.getDate()+1);
+return m.dateTri&&m.dateTri>=debutDemain.getTime();
+}
+
 if(filter==="results"){
 const maintenantDate=new Date();
 const mercredi=new Date(maintenantDate);
